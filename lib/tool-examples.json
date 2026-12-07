@@ -5,7 +5,7 @@
         "invoice generator"
       ],
       "limit": 50,
-      "max_difficulty": 40
+      "max_difficulty": 45
     },
     "response": {
       "ok": true,
@@ -19,28 +19,28 @@
           "language_code": "en"
         },
         "filters": {
-          "max_difficulty": 40
+          "max_difficulty": 45
         },
         "total": 50,
-        "matched": 246,
+        "matched": 262,
         "rows": [
           {
-            "keyword": "invoice template",
-            "volume": 90500,
-            "difficulty": 40,
-            "intent": "informational",
-            "cpc": 10.9,
-            "competition": "HIGH",
-            "trend_yearly_pct": -18
+            "keyword": "invoice generator invoiced",
+            "volume": 3600,
+            "difficulty": 32,
+            "intent": "transactional",
+            "cpc": 19.13,
+            "competition": "LOW",
+            "trend_yearly_pct": 67
           },
           {
-            "keyword": "free invoice template",
-            "volume": 33100,
-            "difficulty": 40,
-            "intent": "informational",
-            "cpc": 9.77,
+            "keyword": "canva invoice generator",
+            "volume": 2400,
+            "difficulty": 1,
+            "intent": "commercial",
+            "cpc": 15.79,
             "competition": "MEDIUM",
-            "trend_yearly_pct": -18
+            "trend_yearly_pct": -94
           }
         ]
       },
@@ -58,15 +58,17 @@
           "tool": "serp_results",
           "args": {
             "keywords": [
-              "canva invoice template",
-              "invoice template word"
-            ]
+              "canva invoice generator",
+              "hubspot invoice generator"
+            ],
+            "location_code": 2840,
+            "language_code": "en"
           },
           "why": "See who ranks for the easiest keywords before writing",
           "est_cost_usd": 0.012
         }
       ],
-      "agent_guidance": "50 keywords of 246 that match, 25 with difficulty 25 or less and 100+ searches. 4 near-duplicate spellings were folded into their main keywo…"
+      "agent_guidance": "50 keywords of 262 that match, 25 with difficulty 25 or less and 100+ searches. 2 near-duplicate spellings were folded into their main keywo…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
@@ -74,7 +76,8 @@
     "args": {
       "domain": "freshbooks.com",
       "seeds": [
-        "invoicing software"
+        "invoicing software",
+        "expense tracking"
       ],
       "competitors": [
         "waveapps.com"
@@ -90,7 +93,8 @@
         },
         "domain": "freshbooks.com",
         "seeds": [
-          "invoicing software"
+          "invoicing software",
+          "expense tracking"
         ],
         "competitors": [
           "waveapps.com"
@@ -101,14 +105,15 @@
           "max_difficulty_applies_to": "new pages only"
         },
         "total": 10,
-        "opportunities_found": 177,
-        "opportunities_fitting_seeds": 34,
+        "opportunities_found": 182,
+        "opportunities_fitting_seeds": 41,
         "by_source": {
-          "striking_distance": 99,
-          "competitor_gap": 50,
-          "new_topic": 32
+          "striking_distance": 96,
+          "competitor_gap": 35,
+          "new_topic": 56
         },
-        "keywords_considered": 259,
+        "keywords_considered": 334,
+        "site_keywords_read": 299,
         "rows": [
           {
             "keyword": "invoice templates",
@@ -166,8 +171,8 @@
         ]
       },
       "cost": {
-        "estimate_usd": 0.158,
-        "charged_usd": 0.135,
+        "estimate_usd": 0.216,
+        "charged_usd": 0.18,
         "free_repeat": false,
         "included_left_usd": 8.5,
         "credit_left_usd": 0
@@ -189,7 +194,7 @@
           "est_cost_usd": 0.012
         }
       ],
-      "agent_guidance": "10 of 177 opportunities for freshbooks.com, on-topic and best first: 99 where a page already ranks between positions 4 and 30, 50 that compe…"
+      "agent_guidance": "10 of 182 opportunities for freshbooks.com, on-topic first: 96 where a page already ranks between positions 4 and 30, 35 that competitors ra…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
@@ -201,7 +206,7 @@
       "competitors": [
         "freshbooks.com"
       ],
-      "limit": 5,
+      "limit": 8,
       "verify": 2
     },
     "response": {
@@ -221,9 +226,9 @@
           "min_volume": 100,
           "max_difficulty": 60
         },
-        "total": 5,
+        "total": 8,
         "ideas_found": 25,
-        "keywords_considered": 119,
+        "keywords_considered": 120,
         "topic_keywords": [
           {
             "topic": "invoice",
@@ -237,14 +242,14 @@
             "tool_type": "template",
             "head_keyword": "invoice template",
             "volume": 90500,
-            "total_volume": 202350,
+            "total_volume": 202560,
             "difficulty": 40,
             "winnability": "medium",
             "cpc": 10.9,
             "trend_yearly_pct": -18,
             "top10_domain_rank": 533,
             "top10_page_referring_domains": 182,
-            "keyword_count": 70,
+            "keyword_count": 65,
             "keywords": [
               {
                 "keyword": "invoice template",
@@ -277,7 +282,7 @@
                 "estimated_traffic": 13
               }
             ],
-            "score": 91058,
+            "score": 91153,
             "serp": {
               "tool_pages_in_top10": 5,
               "weak_sites_in_top10": 2,
@@ -352,7 +357,7 @@
             "serp": {
               "tool_pages_in_top10": 8,
               "weak_sites_in_top10": 5,
-              "rated_sites_in_top10": 8,
+              "rated_sites_in_top10": 9,
               "verdict": "open",
               "best_weak_site": {
                 "domain": "simpleinvoicegenerator.net",
@@ -425,7 +430,7 @@
           "est_cost_usd": 0.001
         }
       ],
-      "agent_guidance": "5 tool ideas from 119 searched tool keywords, best opportunity first. 1 are rated easy, and 1 of the 2 checked in Google have at least 3 sma…"
+      "agent_guidance": "8 tool ideas from 120 searched tool keywords, best opportunity first. 4 are rated easy, and 1 of the 2 checked in Google have at least 3 sma…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
@@ -480,7 +485,7 @@
   "serp_results": {
     "args": {
       "keywords": [
-        "invoice generator online free"
+        "invoice maker free"
       ],
       "ai_overview": true
     },
@@ -494,49 +499,33 @@
         "device": "desktop",
         "results": [
           {
-            "keyword": "invoice generator online free",
+            "keyword": "invoice maker free",
             "ok": true,
             "results": [
               {
                 "position": 1,
-                "domain": "play.google.com",
-                "url": "https://play.google.com/store/apps/details?id=com.getfree.invoice&hl=en_US",
-                "title": "FreeInvoice: Invoice Maker - Apps on Google Play",
-                "description": "Jul 24, 2026 — Download the app now to get started using the free invoice generator. Create customizable invoices and pay stubs using Invoic…"
+                "domain": "invoice-generator.com",
+                "url": null,
+                "breadcrumb": "invoice-generator.com",
+                "title": "Free Invoice Generator",
+                "description": "Create a free invoice online and download a professional PDF. Instant invoice maker with line items, taxes, and a customizable invoice templ…"
               },
               {
                 "position": 2,
-                "domain": "designhill.com",
+                "domain": "invoicesimple.com",
                 "url": null,
-                "title": "Free Invoice Generator Tool | Create Invoices Online",
-                "description": "Designhill's free Invoice maker online tool helps you to create professional invoices online for free. Make amazing invoices quickly with ju…"
+                "breadcrumb": "invoicesimple.com › invoice-generator",
+                "title": "Free Invoice Generator",
+                "description": "Create professional invoices in seconds with our free online invoice generator. Add details, customize, then sign up to download a PDF, or e…"
               }
             ],
             "features": [
-              "ai_overview",
               "related_searches"
             ],
             "related_searches": [
-              "Best invoice app free",
-              "Free invoice template"
-            ],
-            "ai_overview": {
-              "text": "You can create and download a free invoice PDF right away with no sign-up using Invoice Generator, Wise's free invoice generator , or Canva'…",
-              "sources": [
-                {
-                  "domain": null,
-                  "url": null,
-                  "title": "Free Invoice Generator",
-                  "site": "Invoice Generator"
-                },
-                {
-                  "domain": null,
-                  "url": null,
-                  "title": "Free Invoice Generator | How to Create an Invoice Online",
-                  "site": "Wise"
-                }
-              ]
-            }
+              "Free invoice maker app",
+              "Invoice template"
+            ]
           }
         ]
       },

@@ -11,11 +11,11 @@ const TEXT_CHARS = 140;
 const NOTE = `A real response. Lists are cut to ${LIST_ITEMS} items and long text is shortened; the wallet numbers are placeholders.`;
 
 const CALLS: [string, ToolArgs][] = [
-  ['keywords_research', { seeds: ['invoice generator'], limit: 50, max_difficulty: 40 }],
-  ['keywords_opportunities', { domain: 'freshbooks.com', seeds: ['invoicing software'], competitors: ['waveapps.com'], limit: 10 }],
-  ['tool_ideas_find', { topics: ['invoice'], competitors: ['freshbooks.com'], limit: 5, verify: 2 }],
+  ['keywords_research', { seeds: ['invoice generator'], limit: 50, max_difficulty: 45 }],
+  ['keywords_opportunities', { domain: 'freshbooks.com', seeds: ['invoicing software', 'expense tracking'], competitors: ['waveapps.com'], limit: 10 }],
+  ['tool_ideas_find', { topics: ['invoice'], competitors: ['freshbooks.com'], limit: 8, verify: 2 }],
   ['keywords_metrics', { keywords: ['invoice generator', 'receipt maker'] }],
-  ['serp_results', { keywords: ['invoice generator online free'], ai_overview: true }],
+  ['serp_results', { keywords: ['invoice maker free'], ai_overview: true }],
   ['serp_competitors', { keywords: ['invoice generator', 'invoice template'] }],
   ['locations_search', { q: 'germany' }],
   ['domain_overview', { domain: 'freshbooks.com' }],

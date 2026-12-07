@@ -107,7 +107,7 @@ export const RECIPES: Recipe[] = [
     when: 'The human wants free tool ideas, lead magnets, or pages that can rank without a blog.',
     spend: '$0.10 to $0.40',
     steps: [
-      { text: 'Read the project for the domain, what it sells and its saved competitors (free).', tool: 'projects_get', args: { project_id: 'PROJECT_ID' } },
+      { text: 'Read the project for the domain, what it sells and its saved competitors (free). With no project, ask the human for the site and what it sells, or read the homepage with page_audit.', tool: 'projects_get', args: { project_id: 'PROJECT_ID' } },
       { text: 'If no competitor is known, find them. Pick two or three that sell something close.', tool: 'domain_competitors', args: { domain: 'yoursite.com' } },
       {
         text: 'Run the finder with one or two topics and the competitors. A topic is the plain noun people type before generator, calculator or template (invoice, not invoicing software).',
@@ -136,7 +136,7 @@ export const RECIPES: Recipe[] = [
     steps: [
       { text: 'If Search Console is connected, start there: it is free and real.', tool: 'gsc_insights', args: { site: 'yoursite.com', days: 28 } },
       {
-        text: 'Get the ranked plan. Seeds are two to four word phrases for what the product does, one per topic it covers: rows that fit a seed come first.',
+        text: 'Get the ranked plan. Seeds are two to four word phrases for what the product does, one per topic it covers: a row fits a seed when one of its keywords has every word of it, and the rows that fit come first.',
         tool: 'keywords_opportunities',
         args: { domain: 'yoursite.com', seeds: ['invoice software', 'expense tracking'], competitors: ['freshbooks.com', 'waveapps.com'], max_cost_usd: 0.4 },
       },
@@ -194,9 +194,9 @@ export const ENVELOPE_FIELDS: [string, string][] = [
   ['ok', 'true when the call worked. When false, read error.'],
   ['data', 'The result. Its fields are listed under Returns for each tool.'],
   ['error', 'Only when ok is false: code (see Errors), message, and details.'],
-  ['cost', 'Only on paid tools: charged_usd (what this call cost), free_repeat (true when the stored result of the same call was reused), included_left_usd and credit_left_usd (balances after the call).'],
+  ['cost', 'Only on paid tools: estimate_usd (the most this call could cost), charged_usd (what it did cost), free_repeat (true when the stored result of the same call was reused), included_left_usd and credit_left_usd (balances after the call).'],
   ['result_id', 'Only on paid tools: the id to re-read every row for free with results_get, for 30 days.'],
-  ['next_actions', 'Suggested next calls, each with tool, args, why and est_cost_usd. Optional to follow.'],
+  ['next_actions', 'Suggested next calls, each with kind (tool for a call to make, link for a page to show the human), tool, args, why and est_cost_usd. Optional to follow.'],
   ['agent_guidance', 'How to read this result and what to tell the human. Follow it.'],
 ];
 

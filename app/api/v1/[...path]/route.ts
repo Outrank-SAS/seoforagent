@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { backendUrl, clientIp, setVisitorHeaders } from '@/lib/backend';
+import { isBrowserCall, restProblemResponse, validateRestBody } from '@/lib/rest-validation';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -8,6 +9,14 @@ export const maxDuration = 300;
 const FORWARDED_HEADERS = ['authorization', 'content-type', 'idempotency-key'];
 
 type RouteContext = { params: Promise<{ path: string[] }> };
+
+const readJson = (body: ArrayBuffer): unknown => {
+  try {
+    return JSON.parse(new TextDecoder().decode(body));
+  } catch {
+    return null;
+  }
+};
 
 const proxy = async (request: NextRequest, context: RouteContext): Promise<Response> => {
   const { path } = await context.params;
@@ -22,12 +31,17 @@ const proxy = async (request: NextRequest, context: RouteContext): Promise<Respo
   setVisitorHeaders(headers, ip);
 
   const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
+  const sentBody = hasBody ? await request.arrayBuffer() : undefined;
+  if (sentBody && sentBody.byteLength > 0 && !isBrowserCall(request.headers)) {
+    const problem = validateRestBody(request.method, `/${path.join('/')}`, readJson(sentBody));
+    if (problem) return restProblemResponse(problem);
+  }
   let upstream: Response;
   try {
     upstream = await fetch(backendUrl(`/${cleanPath}`, request.nextUrl.searchParams), {
       method: request.method,
       headers,
-      body: hasBody ? await request.arrayBuffer() : undefined,
+      body: sentBody,
       cache: 'no-store',
       redirect: 'manual',
     });

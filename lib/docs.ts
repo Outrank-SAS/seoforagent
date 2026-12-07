@@ -165,7 +165,7 @@ export const ERROR_CODES: [string, string, string][] = [
   ['INSUFFICIENT_BALANCE', '402', 'Not enough usage or credit for this call. Show the top-up link from error.details, or get one with account_link.'],
   ['OVER_SPEND_LIMIT', '402', 'The call is over a per-call or daily limit the human set.'],
   ['OVER_MAX_COST', '400', 'The call would cost more than max_cost_usd. Nothing was charged.'],
-  ['INVALID_REQUEST', '400', 'An argument is missing, malformed or out of range. error.message names it.'],
+  ['INVALID_REQUEST', '400', 'An argument is missing, unknown, of the wrong type or out of range. error.message names it and, for a mistyped name, the one that was probably meant.'],
   ['INVALID_ARGUMENT', '400', 'The same, when the MCP server or the CLI rejects the arguments before sending the call.'],
   ['NOT_FOUND', '404', 'Unknown or expired id.'],
   ['QUOTE_EXPIRED', '409', 'The backlink quote expired or was used. Quote again and ask again.'],
@@ -185,7 +185,7 @@ export const ERROR_EXAMPLE = {
 };
 
 export const LIMIT_NOTE =
-  'Over REST and the CLI every row is returned. A limit under the minimum of a tool is raised to that minimum, and keywords_research rounds limit to 50, 150, 300 or 500; the price follows the limit that is applied.';
+  'Over REST and the CLI every row is returned. An argument a tool does not have, a value of the wrong type or a number outside the range in its parameter table is refused with INVALID_REQUEST before anything runs. Inside the range, keywords_research rounds limit to 50, 150, 300 or 500, domain_pages returns at least 10 rows and domain_competitors at least 5; the price follows the limit that is applied.';
 
 export const ACCOUNT_ROUTES: [string, string][] = [
   ['GET /sfa/pricing', 'Plans, credit options, tool prices, the backlink credit rate and both link products. No key needed.'],
