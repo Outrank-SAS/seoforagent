@@ -110,7 +110,7 @@ export const RECIPES: Recipe[] = [
       { text: 'Read the project for the domain, what it sells and its saved competitors (free).', tool: 'projects_get', args: { project_id: 'PROJECT_ID' } },
       { text: 'If no competitor is known, find them. Pick two or three that sell something close.', tool: 'domain_competitors', args: { domain: 'yoursite.com' } },
       {
-        text: 'Run the finder with one or two short topics and the competitors. Topics are what the product is about, not full keywords.',
+        text: 'Run the finder with one or two topics and the competitors. A topic is the plain noun people type before generator, calculator or template (invoice, not invoicing software).',
         tool: 'tool_ideas_find',
         args: { topics: ['invoice', 'expense'], competitors: ['freshbooks.com', 'waveapps.com'], domain: 'yoursite.com', max_cost_usd: 0.4 },
       },
@@ -136,7 +136,7 @@ export const RECIPES: Recipe[] = [
     steps: [
       { text: 'If Search Console is connected, start there: it is free and real.', tool: 'gsc_insights', args: { site: 'yoursite.com', days: 28 } },
       {
-        text: 'Get the ranked plan. Seeds are two to four word phrases for what the product does.',
+        text: 'Get the ranked plan. Seeds are two to four word phrases for what the product does, one per topic it covers: rows that fit a seed come first.',
         tool: 'keywords_opportunities',
         args: { domain: 'yoursite.com', seeds: ['invoice software', 'expense tracking'], competitors: ['freshbooks.com', 'waveapps.com'], max_cost_usd: 0.4 },
       },

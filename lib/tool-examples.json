@@ -79,7 +79,7 @@
       "competitors": [
         "waveapps.com"
       ],
-      "limit": 8
+      "limit": 10
     },
     "response": {
       "ok": true,
@@ -100,47 +100,20 @@
           "max_difficulty": 50,
           "max_difficulty_applies_to": "new pages only"
         },
-        "total": 8,
-        "opportunities_found": 236,
+        "total": 10,
+        "opportunities_found": 177,
+        "opportunities_fitting_seeds": 34,
         "by_source": {
-          "striking_distance": 162,
-          "competitor_gap": 49,
-          "new_topic": 35
+          "striking_distance": 99,
+          "competitor_gap": 50,
+          "new_topic": 32
         },
-        "keywords_considered": 424,
+        "keywords_considered": 259,
         "rows": [
           {
-            "keyword": "invoice template",
+            "keyword": "invoice templates",
             "volume": 90500,
-            "total_volume": 1245400,
-            "difficulty": 40,
-            "winnability": "medium",
-            "intent": "informational",
-            "cpc": 10.9,
-            "trend_yearly_pct": -18,
-            "action": "improve_page",
-            "page_type": "free_tool",
-            "sources": [
-              "striking_distance"
-            ],
-            "current_position": 8,
-            "current_url": "https://www.freshbooks.com/invoice-templates/google-docs",
-            "related_keywords": [
-              {
-                "keyword": "invoice templates",
-                "volume": 90500
-              },
-              {
-                "keyword": "invoices template",
-                "volume": 90500
-              }
-            ],
-            "score": 792074
-          },
-          {
-            "keyword": "billing template",
-            "volume": 90500,
-            "total_volume": 481100,
+            "total_volume": 100400,
             "difficulty": 28,
             "winnability": "medium",
             "intent": "informational",
@@ -151,19 +124,44 @@
             "sources": [
               "striking_distance"
             ],
-            "current_position": 12,
-            "current_url": "https://www.freshbooks.com/invoice-templates/google-docs",
+            "fits_seeds": true,
+            "current_position": 16,
+            "current_url": "https://www.freshbooks.com/invoice-templates",
             "related_keywords": [
               {
-                "keyword": "template for a billing invoice",
-                "volume": 90500
-              },
-              {
-                "keyword": "template for billing invoice",
-                "volume": 90500
+                "keyword": "google doc invoice template",
+                "volume": 9900
               }
             ],
-            "score": 407357
+            "score": 78071
+          },
+          {
+            "keyword": "invoice generator tools",
+            "volume": 165000,
+            "total_volume": 165000,
+            "difficulty": 59,
+            "winnability": "hard",
+            "intent": "commercial",
+            "cpc": 21.78,
+            "trend_yearly_pct": 233,
+            "action": "improve_page",
+            "page_type": "free_tool",
+            "sources": [
+              "striking_distance"
+            ],
+            "fits_seeds": true,
+            "current_position": 23,
+            "current_url": "https://www.freshbooks.com/tools/invoice-generator",
+            "related_keywords": [],
+            "score": 35134,
+            "page_keyword_count": 1,
+            "page_keywords": [
+              {
+                "keyword": "create a invoice for free",
+                "volume": 40500,
+                "position": 28
+              }
+            ]
           }
         ]
       },
@@ -181,22 +179,22 @@
           "tool": "serp_results",
           "args": {
             "keywords": [
-              "invoice template",
-              "billing template"
+              "invoice templates",
+              "invoice generator tools"
             ]
           },
           "why": "See who ranks for the top three opportunities before writing",
           "est_cost_usd": 0.012
         }
       ],
-      "agent_guidance": "8 of 236 opportunities for freshbooks.com, best first: 162 where a page already ranks between positions 4 and 30, 49 that competitors rank f…"
+      "agent_guidance": "10 of 177 opportunities for freshbooks.com, on-topic and best first: 99 where a page already ranks between positions 4 and 30, 50 that compe…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
   "tool_ideas_find": {
     "args": {
       "topics": [
-        "invoicing"
+        "invoice"
       ],
       "competitors": [
         "freshbooks.com"
@@ -212,7 +210,7 @@
           "language_code": "en"
         },
         "topics": [
-          "invoicing"
+          "invoice"
         ],
         "competitors": [
           "freshbooks.com"
@@ -222,8 +220,14 @@
           "max_difficulty": 60
         },
         "total": 5,
-        "ideas_found": 15,
-        "keywords_considered": 50,
+        "ideas_found": 25,
+        "keywords_considered": 119,
+        "topic_keywords": [
+          {
+            "topic": "invoice",
+            "keywords": 112
+          }
+        ],
         "verified_in_google": 2,
         "rows": [
           {
@@ -231,14 +235,14 @@
             "tool_type": "template",
             "head_keyword": "invoice template",
             "volume": 90500,
-            "total_volume": 153420,
+            "total_volume": 202350,
             "difficulty": 40,
             "winnability": "medium",
             "cpc": 10.9,
             "trend_yearly_pct": -18,
             "top10_domain_rank": 533,
             "top10_page_referring_domains": 182,
-            "keyword_count": 21,
+            "keyword_count": 70,
             "keywords": [
               {
                 "keyword": "invoice template",
@@ -252,23 +256,26 @@
               }
             ],
             "sources": [
+              "topic",
               "competitor"
             ],
             "proven_by": [
               {
                 "domain": "freshbooks.com",
                 "url": "https://www.freshbooks.com/invoice-templates",
+                "keyword": "invoice template",
                 "position": 19,
                 "estimated_traffic": 561
               },
               {
                 "domain": "freshbooks.com",
                 "url": "https://www.freshbooks.com/invoice-templates/excel",
+                "keyword": "microsoft excel invoice template",
                 "position": 15,
                 "estimated_traffic": 13
               }
             ],
-            "score": 69039,
+            "score": 91058,
             "serp": {
               "tool_pages_in_top10": 5,
               "weak_sites_in_top10": 2,
@@ -302,70 +309,72 @@
             }
           },
           {
-            "idea": "markup calculator",
-            "tool_type": "calculator",
-            "head_keyword": "markup calculator",
-            "volume": 18100,
-            "total_volume": 21620,
-            "difficulty": 29,
-            "winnability": "medium",
-            "cpc": 2.32,
-            "trend_yearly_pct": -45,
-            "top10_domain_rank": 365,
-            "top10_page_referring_domains": 69,
-            "keyword_count": 4,
+            "idea": "invoice generator",
+            "tool_type": "generator",
+            "head_keyword": "invoice generator",
+            "volume": 165000,
+            "total_volume": 169340,
+            "difficulty": 50,
+            "winnability": "hard",
+            "cpc": 21.78,
+            "trend_yearly_pct": 233,
+            "top10_domain_rank": 556,
+            "top10_page_referring_domains": 204,
+            "keyword_count": 5,
             "keywords": [
               {
-                "keyword": "markup calculator",
-                "volume": 18100,
-                "difficulty": 29
+                "keyword": "invoice generator",
+                "volume": 165000,
+                "difficulty": 50
               },
               {
-                "keyword": "omni markup calculator",
-                "volume": 1900,
-                "difficulty": 29
+                "keyword": "invoice generator invoiced",
+                "volume": 3600,
+                "difficulty": 32
               }
             ],
             "sources": [
+              "topic",
               "competitor"
             ],
             "proven_by": [
               {
                 "domain": "freshbooks.com",
-                "url": "https://www.freshbooks.com/tools/markup-calculator",
-                "position": 7,
-                "estimated_traffic": 120
+                "url": "https://www.freshbooks.com/tools/invoice-generator",
+                "keyword": "quickbooks free invoice generator",
+                "position": 17,
+                "estimated_traffic": 1
               }
             ],
-            "score": 13624,
+            "score": 52919,
             "serp": {
               "tool_pages_in_top10": 8,
-              "weak_sites_in_top10": 6,
-              "rated_sites_in_top10": 9,
+              "weak_sites_in_top10": 5,
+              "rated_sites_in_top10": 8,
               "verdict": "open",
               "best_weak_site": {
-                "domain": "kissinvestments.com",
+                "domain": "simpleinvoicegenerator.net",
                 "position": 1,
-                "domain_rank": 208
+                "domain_rank": 0
               },
               "features": [
-                "people_also_ask",
-                "ai_overview"
+                "ai_overview",
+                "related_searches"
               ],
               "top": [
                 {
                   "position": 1,
-                  "domain": "kissinvestments.com",
-                  "domain_rank": 208,
-                  "is_tool_page": true,
-                  "title": "Markup Calculator – Calculate Retail & Wholesale Pricing"
+                  "domain": "simpleinvoicegenerator.net",
+                  "domain_rank": 0,
+                  "is_tool_page": false,
+                  "title": "http://simpleinvoicegenerator.net/"
                 },
                 {
                   "position": 2,
-                  "domain": "calculatorsoup.com",
-                  "domain_rank": 414,
+                  "domain": "stubcreator.com",
+                  "domain_rank": 349,
                   "is_tool_page": true,
-                  "title": "Price Calculator"
+                  "title": "Free Invoice Generator Tool"
                 }
               ]
             }
@@ -380,15 +389,39 @@
         }
       },
       "cost": {
-        "estimate_usd": 0.109,
-        "charged_usd": 0.076,
+        "estimate_usd": 0.132,
+        "charged_usd": 0.109,
         "free_repeat": false,
         "included_left_usd": 8.5,
         "credit_left_usd": 0
       },
       "result_id": "res_example",
-      "next_actions": [],
-      "agent_guidance": "5 tool ideas from 50 searched tool keywords, best opportunity first. 3 are rated easy, and 1 of the 2 checked in Google have at least 3 smal…"
+      "next_actions": [
+        {
+          "kind": "tool",
+          "tool": "serp_results",
+          "args": {
+            "keywords": [
+              "markup calculator",
+              "invoice builder free"
+            ]
+          },
+          "why": "See who ranks for the next ideas, which were not checked in Google",
+          "est_cost_usd": 0.012
+        },
+        {
+          "kind": "tool",
+          "tool": "page_audit",
+          "args": {
+            "urls": [
+              "https://www.freshbooks.com/invoice-templates"
+            ]
+          },
+          "why": "Read the competitor tool page that already gets traffic, before building a better one",
+          "est_cost_usd": 0.001
+        }
+      ],
+      "agent_guidance": "5 tool ideas from 119 searched tool keywords, best opportunity first. 1 are rated easy, and 1 of the 2 checked in Google have at least 3 sma…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },

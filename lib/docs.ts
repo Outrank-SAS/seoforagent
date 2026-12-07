@@ -156,19 +156,36 @@ export const BILLING_POINTS = [
   'Each product has its own on/off switch and its own monthly credit budget, set with backlinks_buying_set. The minimum DR (30 to 70) and the target pages are shared, and a lost link is refunded in credits.',
 ];
 
-export const ERROR_CODES: [string, string][] = [
-  ['ACTIVATION_REQUIRED', 'The key is not active, or the account has no plan or credit. Show the activation link.'],
-  ['PLAN_REQUIRED', 'The plan does not include this. The error names the plan and the upgrade link.'],
-  ['INSUFFICIENT_BALANCE', 'Not enough usage or credit for this call. Show the top-up link.'],
-  ['OVER_MAX_COST', 'The call would cost more than max_cost_usd. Nothing was charged.'],
-  ['OVER_SPEND_LIMIT', 'The call is over a per-call or daily limit the human set.'],
-  ['QUOTE_EXPIRED', 'The backlink quote expired or was used. Quote again and ask again.'],
-  ['QUOTE_MISMATCH', 'confirm_usd does not match the quote total.'],
-  ['NOT_FOUND', 'Unknown or expired id.'],
-  ['INVALID_ARGUMENT', 'An argument is missing or out of range.'],
-  ['RATE_LIMITED', 'Too many requests. Wait for Retry-After.'],
-  ['PROVIDER_UNAVAILABLE', 'The data provider did not answer. Nothing was charged.'],
+export const ERROR_CODES: [string, string, string][] = [
+  ['AUTH_MISSING', '401', 'No key was sent. Send the header Authorization: Bearer followed by the key.'],
+  ['AUTH_INVALID_FORMAT', '401', 'The Authorization header is not Bearer followed by a key that starts with sfa_live_.'],
+  ['AUTH_KEY_INVALID', '401', 'The key is unknown, revoked or expired. Ask the human for a new one from the dashboard.'],
+  ['ACTIVATION_REQUIRED', '402', 'The key is not active, or the account has no plan or credit. Show the activation link.'],
+  ['PLAN_REQUIRED', '402', 'The plan does not include this. The error names the plan and the upgrade link.'],
+  ['INSUFFICIENT_BALANCE', '402', 'Not enough usage or credit for this call. Show the top-up link from error.details, or get one with account_link.'],
+  ['OVER_SPEND_LIMIT', '402', 'The call is over a per-call or daily limit the human set.'],
+  ['OVER_MAX_COST', '400', 'The call would cost more than max_cost_usd. Nothing was charged.'],
+  ['INVALID_REQUEST', '400', 'An argument is missing, malformed or out of range. error.message names it.'],
+  ['INVALID_ARGUMENT', '400', 'The same, when the MCP server or the CLI rejects the arguments before sending the call.'],
+  ['NOT_FOUND', '404', 'Unknown or expired id.'],
+  ['QUOTE_EXPIRED', '409', 'The backlink quote expired or was used. Quote again and ask again.'],
+  ['QUOTE_MISMATCH', '409', 'confirm_usd does not match the quote total.'],
+  ['RATE_LIMITED', '429', 'Too many requests. Wait for Retry-After.'],
+  ['PROVIDER_UNAVAILABLE', '502 or 503', 'The data provider did not answer. Nothing was charged. Retry once in a minute.'],
+  ['INTERNAL_ERROR', '500', 'Something failed on our side. Nothing was charged. Retry once, then tell the human.'],
 ];
+
+export const ERROR_NOTE =
+  'An error uses the same envelope with ok false, an HTTP status from the table, and agent_guidance that says what to do next. A failed call is never charged.';
+
+export const ERROR_EXAMPLE = {
+  ok: false,
+  error: { code: 'INVALID_REQUEST', message: 'domain must be a domain like example.com.' },
+  agent_guidance: 'Read the error.message: it describes the field that was wrong. Send the request again with corrected input.',
+};
+
+export const LIMIT_NOTE =
+  'Over REST and the CLI every row is returned. A limit under the minimum of a tool is raised to that minimum, and keywords_research rounds limit to 50, 150, 300 or 500; the price follows the limit that is applied.';
 
 export const ACCOUNT_ROUTES: [string, string][] = [
   ['GET /sfa/pricing', 'Plans, credit options, tool prices, the backlink credit rate and both link products. No key needed.'],
@@ -264,9 +281,10 @@ export const docsMarkdown = (): string => {
   );
   BILLING_POINTS.forEach((point) => parts.push(`- ${point}`));
   parts.push('');
-  parts.push('### Errors', '', mdTable(['Code', 'Meaning'], ERROR_CODES), '');
+  parts.push('### Errors', '', ERROR_NOTE, '', mdTable(['Code', 'HTTP status', 'Meaning'], ERROR_CODES), '', 'Example:', '', '```json', JSON.stringify(ERROR_EXAMPLE, null, 2), '```', '');
   parts.push('## Response format', '', 'Every response is a JSON envelope with the same fields.', '');
   parts.push(mdTable(['Field', 'Meaning'], ENVELOPE_FIELDS.map(([field, meaning]) => [`\`${field}\``, meaning])), '');
+  parts.push(LIMIT_NOTE, '');
   parts.push('## Tools', '', `${TOOLS.length} tools. For each one: what it does, its price, its route, the fields it returns under \`data\`, its parameters and, for data tools, a real example with the rows cut to two.`, '');
   for (const [area, tools] of toolsByArea()) {
     parts.push(`### ${AREA_LABELS[area]}`, '');

@@ -14,10 +14,10 @@ Keep a running total of `cost.charged_usd`. Use `dry_run: true` to price a call 
 1. Call `whoami`, then `projects_list` and `projects_get` for the site. Read the research already paid for in `projects_get`: if a plan for the same site ran in the last 30 days, read it with `results_get` instead of paying again.
 2. If Search Console is connected (`gsc_sites`, free), call `gsc_insights` for the site first. Its `striking_distance` and `low_ctr` lists are real numbers for the pages that exist.
 3. Agree the inputs with the human:
-   - `seeds`: 2 to 5 phrases of two to four words for what the product does, not single words.
+   - `seeds`: 2 to 5 phrases of two to four words for what the product does, not single words. Give one per topic the product covers: rows that share a word with a seed come first, and the rest are listed after them with `fits_seeds: false`. Give one per topic the product covers: rows that share a word with a seed come first, and the rest are listed after them with `fits_seeds: false`.
    - `competitors`: 2 or 3 domains. If none are known, call `domain_competitors` with the site's domain and pick the real competitors.
 4. Call `keywords_opportunities` with the site's `domain`, the `seeds`, the `competitors`, the `project_id` and `max_cost_usd: 0.40`. Each row is one page of work:
-   - `action` is `improve_page` (a page already ranks between positions 4 and 30, in `current_url`) or `create_page`.
+   - `action` is `improve_page` (a page already ranks between positions 4 and 30, in `current_url`) or `create_page`. `current_position` is for `keyword`, or for `ranking_keyword` when that field is present. `page_keywords` are other searches the same page nearly ranks for. `current_position` is for `keyword`, or for `ranking_keyword` when that field is present. `page_keywords` are other searches the same page nearly ranks for.
    - `page_type` says what to make: free_tool, comparison_page, list_article, how_to_guide, landing_page or article.
    - `related_keywords` are the other searches the same page should cover. `total_volume` adds them up.
    - `sources` says where the row came from: striking_distance, competitor_gap or new_topic.

@@ -16,12 +16,12 @@ Keep a running total of `cost.charged_usd`. Every paid tool accepts `dry_run: tr
 1. Call `whoami`, then `projects_list` and `projects_get` for the site. Read what the product does and the competitors saved on the project.
 2. If you are in the product's repository, look at which free tools already exist (routes, a `/tools` folder, the sitemap) so you do not propose them again.
 3. Choose the inputs with the human, or from the project when running unattended:
-   - `topics`: 1 to 5 short phrases for what the product is about. One or two words work best here: "invoice", "seo", "video editing". Not full keywords.
+   - `topics`: 1 to 5 plain nouns for what the product is about, the word people type before "generator", "calculator" or "template": "invoice", "receipt", "seo". Not "invoicing software" and not full keywords. In the result, `topic_keywords` says how many tool searches each topic found: replace a topic that found fewer than 5.
    - `competitors`: 2 or 3 domains that sell something close. If none are known, call `domain_competitors` with the site's domain and pick the ones that are real competitors, not giant generalist sites.
 4. Call `tool_ideas_find` with the `topics`, the `competitors`, the site's `domain`, the `project_id` and `max_cost_usd: 0.40`.
 5. Read every row. Each one is a tool to build:
    - `idea` is its name, `head_keyword` the search to target, `total_volume` the monthly searches across all its keywords, `difficulty` 0 to 100, `winnability` easy, medium or hard.
-   - `proven_by` lists competitor pages that already rank for it, with their traffic. An idea with proof is safer than one without.
+   - `proven_by` lists competitor pages that already rank for it, with their traffic and the `keyword` each `position` is for. An idea with proof is safer than one without.
    - `serp` (on the top ideas) says who ranks today: `tool_pages_in_top10` shows whether Google wants a tool for that search, `weak_sites_in_top10` how many small sites rank, `verdict` is open, possible or crowded (unknown means authority data was missing: judge it from the titles in `top`).
    - `you_rank` means the site already ranks for that tool: improve that page, do not build a second one.
 6. Drop what does not fit. Ideas that come only from competitors can be off-topic for this product. Keep a tool when a visitor who uses it could plausibly want the product. Drop searches for another brand's tool by name.

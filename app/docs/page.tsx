@@ -10,6 +10,9 @@ import {
   BILLING_POINTS,
   CURL_EXAMPLES,
   ERROR_CODES,
+  ERROR_EXAMPLE,
+  ERROR_NOTE,
+  LIMIT_NOTE,
   KIND_LABELS,
   LOCAL_ROUTE_LABEL,
   docsMarkdown,
@@ -249,21 +252,24 @@ const DocsPage = () => (
         </ul>
 
         <h3 id="errors">Errors</h3>
+        <p>{ERROR_NOTE}</p>
         <div className="my-3 overflow-x-auto rounded-xl border border-line">
           <table className="w-full min-w-[480px] border-collapse text-left text-sm">
             <caption className="sr-only">Error codes</caption>
             <tbody>
-              {ERROR_CODES.map(([code, meaning]) => (
+              {ERROR_CODES.map(([code, status, meaning]) => (
                 <tr key={code} className="border-t border-line first:border-t-0">
                   <th scope="row" className="p-3 font-mono font-medium">
                     {code}
                   </th>
+                  <td className="whitespace-nowrap p-3 font-mono text-muted">{status}</td>
                   <td className="p-3 text-muted">{meaning}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <CodeBlock code={JSON.stringify(ERROR_EXAMPLE, null, 2)} label="Error response" dark />
 
         <h2 id="responses">Response format</h2>
         <p>
@@ -284,6 +290,7 @@ const DocsPage = () => (
             </tbody>
           </table>
         </div>
+        <p>{LIMIT_NOTE}</p>
 
         <h2 id="markets">Countries and languages</h2>
         <p>

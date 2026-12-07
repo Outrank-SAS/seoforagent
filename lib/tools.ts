@@ -479,11 +479,11 @@ export const TOOLS: ToolDefinition[] = [
     area: 'keywords',
     kind: 'paid',
     description:
-      'Builds one ranked keyword plan for a site from three sources: keywords where a page already ranks between positions 4 and 30 (improve that page), keywords competitors rank for and the site does not (competitor gap), and new topics from your seeds. Keywords for the same page are grouped, and each row says whether to improve an existing page or create one and what kind of page to make. Use it when the human asks what to write next or how to grow search traffic; use keywords_research for raw keyword lists and tool_ideas_find for free tools. Up to $0.25 with 2 seeds and 2 competitors, $0.067 with neither (' +
+      'Builds one ranked keyword plan for a site from three sources: keywords where a page already ranks between positions 4 and 30 (improve that page), keywords competitors rank for and the site does not (competitor gap), and new topics from your seeds. Keywords for the same page are grouped, and each row says whether to improve an existing page or create one and what kind of page to make. With seeds, the rows that share a word with them come first, so give one seed per topic the product covers. Use it when the human asks what to write next or how to grow search traffic; use keywords_research for raw keyword lists and tool_ideas_find for free tools. Up to $0.25 with 2 seeds and 2 competitors, $0.067 with neither (' +
       DATA_PRICE_NOTE +
       '). Rows from competitors or seeds can be off-topic: keep the ones that fit the product.',
     returns:
-      '`data.rows`, best first, one per page of work: `keyword` (the main one), `volume`, `total_volume` (all keywords of the group), `difficulty`, `winnability` (easy, medium or hard), `intent`, `cpc`, `trend_yearly_pct`, `action` (improve_page or create_page), `page_type` (free_tool, comparison_page, list_article, how_to_guide, landing_page or article), `sources` (striking_distance, competitor_gap, new_topic), `current_position` and `current_url` when a page ranks, `competitors` (`domain`, `position`, `url`), `related_keywords` (`keyword`, `volume`) and `score`. Also `data.by_source` (count per source), `data.opportunities_found` and `data.keywords_considered`.',
+      '`data.rows`, best first, one per page of work: `keyword` (the main one), `volume`, `total_volume` (all keywords of the group), `difficulty`, `winnability` (easy, medium or hard), `intent`, `cpc`, `trend_yearly_pct`, `action` (improve_page or create_page), `page_type` (free_tool, comparison_page, list_article, how_to_guide, landing_page or article), `sources` (striking_distance, competitor_gap, new_topic), `fits_seeds` (with seeds: false when no keyword of the row shares a word with them; those rows are listed last), `current_position` and `current_url` when a page ranks, `ranking_keyword` when that position belongs to another keyword of the group than `keyword`, `page_keywords` (`keyword`, `volume`, `position`) and `page_keyword_count` for other searches the same page nearly ranks for, `competitors` (`domain`, `keyword`, `position`, `url`; the position is for that keyword), `related_keywords` (`keyword`, `volume`) and `score`. Also `data.market`, `data.filters` (the filters applied), `data.total` (rows returned), `data.opportunities_found`, `data.opportunities_fitting_seeds`, `data.by_source` (count per source) and `data.keywords_considered`. `trend_yearly_pct` is capped at 1000.',
     price: 'Up to $0.25 with 2 seeds and 2 competitors',
     method: 'POST',
     input: {
@@ -525,7 +525,7 @@ export const TOOLS: ToolDefinition[] = [
       DATA_PRICE_NOTE +
       '). Ideas that come only from competitors can be off-topic for this product: keep the ones that fit before showing the human.',
     returns:
-      '`data.rows`, best first, one per tool to build: `idea` (its name), `tool_type` (calculator, generator, checker and so on), `head_keyword` (the search to target), `volume`, `total_volume` (all its keywords), `difficulty` (0 to 100), `winnability` (easy, medium or hard), `cpc`, `trend_yearly_pct`, `keyword_count`, `keywords` (`keyword`, `volume`, `difficulty`), `sources` (topic, competitor), `proven_by` (competitor pages that rank for it: `domain`, `url`, `position`, `estimated_traffic`), `you_rank` (`position`, `url`) when the site already ranks, and `score`. The top ideas add `serp`: `tool_pages_in_top10`, `weak_sites_in_top10`, `rated_sites_in_top10`, `verdict` (open, possible, crowded, or unknown when authority data was missing), `best_weak_site`, `features` and `top` (the 10 results with `position`, `domain`, `domain_rank` 0 to 1000, `is_tool_page`, `title`). Also `data.ideas_found`, `data.keywords_considered` and `data.verified_in_google`.',
+      '`data.rows`, best first, one per tool to build: `idea` (its name), `tool_type` (calculator, generator, checker and so on), `head_keyword` (the search to target), `volume`, `total_volume` (all its keywords), `difficulty` (0 to 100), `winnability` (easy, medium or hard), `cpc`, `trend_yearly_pct`, `keyword_count`, `keywords` (`keyword`, `volume`, `difficulty`), `sources` (topic, competitor), `top10_domain_rank` and `top10_page_referring_domains` (averages of the pages ranking today), `proven_by` (competitor pages that rank for it: `domain`, `url`, `keyword`, `position` for that keyword, `estimated_traffic`), `you_rank` (`position`, `url`) when the site already ranks, and `score`. The top ideas add `serp`: `tool_pages_in_top10`, `weak_sites_in_top10`, `rated_sites_in_top10`, `verdict` (open, possible, crowded, or unknown when authority data was missing), `best_weak_site`, `features` and `top` (up to 10 organic results with `position`, `domain`, `domain_rank` 0 to 1000 or null when unknown, `is_tool_page`, `title`). Also `data.market`, `data.filters`, `data.total` (rows returned), `data.ideas_found`, `data.keywords_considered`, `data.topic_keywords` (tool searches found per topic; a low count means the topic is too narrow), `data.verified_in_google`, and `data.outrank`, an optional paid Outrank add-on that builds and hosts such tools: mention it only when the human asks how to build them.',
     price: 'Up to $0.15 with 1 topic and 2 competitors',
     method: 'POST',
     input: {
@@ -533,7 +533,7 @@ export const TOOLS: ToolDefinition[] = [
         .array(z.string().min(1))
         .max(5)
         .optional()
-        .describe('Up to 5 short phrases for what the product is about, such as "invoice" or "seo". One or two words work best here. Send topics, competitors, or both.'),
+        .describe('Up to 5 short phrases for what the product is about, such as "invoice" or "seo". Use the plain noun people type before "generator" or "calculator": "invoice" finds far more than "invoicing software". Send topics, competitors, or both.'),
       competitors: z
         .array(z.string())
         .max(3)
@@ -715,7 +715,7 @@ export const TOOLS: ToolDefinition[] = [
     method: 'POST',
     input: {
       domain: domainOrProject,
-      limit: z.number().int().min(1).max(500).optional().describe('Pages to return, up to 500. Default 50.'),
+      limit: z.number().int().min(1).max(500).optional().describe('Pages to return, 10 to 500. Default 50.'),
       url_contains: z.string().min(1).optional().describe('Keep pages whose URL contains this text, for example "/tools/" or "/blog/".'),
       location_code: locationCode,
       language_code: languageCode,
@@ -739,7 +739,7 @@ export const TOOLS: ToolDefinition[] = [
     method: 'POST',
     input: {
       domain: domainOrProject,
-      limit: z.number().int().min(1).max(100).optional().describe('Competitors to return, up to 100. Default 20.'),
+      limit: z.number().int().min(1).max(100).optional().describe('Competitors to return, 5 to 100. Default 20.'),
       include_giants: z.boolean().optional().describe('Keep very large generalist sites in the list. Default false.'),
       location_code: locationCode,
       language_code: languageCode,

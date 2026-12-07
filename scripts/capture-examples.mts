@@ -12,8 +12,8 @@ const NOTE = `A real response. Lists are cut to ${LIST_ITEMS} items and long tex
 
 const CALLS: [string, ToolArgs][] = [
   ['keywords_research', { seeds: ['invoice generator'], limit: 50, max_difficulty: 40 }],
-  ['keywords_opportunities', { domain: 'freshbooks.com', seeds: ['invoicing software'], competitors: ['waveapps.com'], limit: 8 }],
-  ['tool_ideas_find', { topics: ['invoicing'], competitors: ['freshbooks.com'], limit: 5, verify: 2 }],
+  ['keywords_opportunities', { domain: 'freshbooks.com', seeds: ['invoicing software'], competitors: ['waveapps.com'], limit: 10 }],
+  ['tool_ideas_find', { topics: ['invoice'], competitors: ['freshbooks.com'], limit: 5, verify: 2 }],
   ['keywords_metrics', { keywords: ['invoice generator', 'receipt maker'] }],
   ['serp_results', { keywords: ['invoice generator online free'], ai_overview: true }],
   ['serp_competitors', { keywords: ['invoice generator', 'invoice template'] }],
