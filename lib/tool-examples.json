@@ -1061,17 +1061,23 @@
         "rank_scale": "DataForSEO domain rank, 0 to 1000",
         "top_referring_domains": [
           {
-            "domain": "invoicemachine.com",
-            "rank": 223,
-            "backlinks": 364,
-            "first_seen": "2023-10-28",
-            "spam_score": 0
+            "domain": "apps.apple.com",
+            "rank": 1000,
+            "dofollow": false,
+            "anchor": "Developer Website",
+            "from_url": "https://apps.apple.com/us/app/invoicely/id1483521342",
+            "to_url": "https://invoicely.com/",
+            "first_seen": "2021-09-10",
+            "spam_score": 5
           },
           {
-            "domain": "daddyletters.com",
-            "rank": 198,
-            "backlinks": 102,
-            "first_seen": "2025-12-05",
+            "domain": "shopify.com",
+            "rank": 810,
+            "dofollow": false,
+            "anchor": "Invoicely",
+            "from_url": "https://www.shopify.com/nl/blog/tips-voor-kleine-bedrijven",
+            "to_url": "https://invoicely.com/",
+            "first_seen": "2024-12-11",
             "spam_score": 0
           }
         ]
@@ -1085,7 +1091,7 @@
       },
       "result_id": "res_example",
       "next_actions": [],
-      "agent_guidance": "Rank is DataForSEO domain rank (0 to 1000), not Ahrefs DR. To find links competitors have and you do not, use backlinks_gap."
+      "agent_guidance": "top_referring_domains lists the linking sites with the most authority first, one link from each. Rank is an authority score from 0 to 1000, …"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
