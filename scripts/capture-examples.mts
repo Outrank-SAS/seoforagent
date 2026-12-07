@@ -6,16 +6,17 @@ import { buildRequest, TOOL_BY_NAME, type ToolArgs } from '../lib/tools';
 
 const OUTPUT = fileURLToPath(new URL('../lib/tool-examples.json', import.meta.url));
 const KEY = process.env.SEOFORAGENT_API_KEY ?? '';
+const FRESH = process.env.CAPTURE_FRESH === '1';
 const LIST_ITEMS = 2;
 const TEXT_CHARS = 140;
 const NOTE = `A real response. Lists are cut to ${LIST_ITEMS} items and long text is shortened; the wallet numbers are placeholders.`;
 
 const CALLS: [string, ToolArgs][] = [
   ['keywords_research', { seeds: ['invoice generator'], limit: 50, max_difficulty: 45 }],
-  ['keywords_opportunities', { domain: 'freshbooks.com', seeds: ['invoicing software', 'expense tracking'], competitors: ['waveapps.com'], limit: 10 }],
-  ['tool_ideas_find', { topics: ['invoice'], competitors: ['freshbooks.com'], limit: 8, verify: 2 }],
+  ['keywords_opportunities', { domain: 'freshbooks.com', seeds: ['invoicing software', 'expense tracking'], competitors: ['waveapps.com'], limit: 8 }],
+  ['tool_ideas_find', { topics: ['invoice'], competitors: ['freshbooks.com'], limit: 6, verify: 2 }],
   ['keywords_metrics', { keywords: ['invoice generator', 'receipt maker'] }],
-  ['serp_results', { keywords: ['invoice maker free'], ai_overview: true }],
+  ['serp_results', { keywords: ['invoice maker free'], ai_overview: true, exact_urls: true }],
   ['serp_competitors', { keywords: ['invoice generator', 'invoice template'] }],
   ['locations_search', { q: 'germany' }],
   ['domain_overview', { domain: 'freshbooks.com' }],
@@ -58,7 +59,7 @@ const main = async () => {
     if (only.length && !only.includes(name)) continue;
     const tool = TOOL_BY_NAME.get(name);
     if (!tool) throw new Error(`Unknown tool ${name}`);
-    const request = buildRequest(tool, args);
+    const request = buildRequest(tool, FRESH ? { ...args, fresh: true } : args);
     const response = await callBackend({
       method: request.method,
       path: request.path,

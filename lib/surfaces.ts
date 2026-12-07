@@ -24,6 +24,10 @@ export const LISTED_EXCLUDED_TOOLS = [
   'backlinks_bulk',
 ];
 
+export const LISTED_EXCLUDED_ARGS: Record<string, string[]> = {
+  serp_results: ['exact_urls'],
+};
+
 const PAID_NOTE = 'Uses account credit; the response reports the amount charged. Repeating the same request within 24 hours is free.';
 
 export const LISTED_DESCRIPTIONS: Record<string, string> = {
@@ -89,6 +93,9 @@ export const surfaceTools = (surface: McpSurface): ToolDefinition[] =>
     ? TOOLS.filter((tool) => !LISTED_EXCLUDED_TOOLS.includes(tool.name)).map((tool) => ({
         ...tool,
         description: LISTED_DESCRIPTIONS[tool.name] ?? tool.description,
+        input: Object.fromEntries(
+          Object.entries(tool.input).filter(([name]) => !(LISTED_EXCLUDED_ARGS[tool.name] ?? []).includes(name)),
+        ),
       }))
     : TOOLS;
 

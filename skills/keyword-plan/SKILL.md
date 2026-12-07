@@ -21,7 +21,7 @@ Keep a running total of `cost.charged_usd`. Use `dry_run: true` to price a call 
    - `page_type` says what to make: free_tool, comparison_page, list_article, how_to_guide, landing_page or article.
    - `related_keywords` are the other searches the same page should cover. `total_volume` adds them up.
    - `sources` says where the row came from: striking_distance, competitor_gap or new_topic.
-5. Drop rows that do not fit the product. Rows from competitors or seeds can be off-topic.
+5. Check the fit. Rows that need a new page are already checked against the product and off-topic ones removed (`data.relevance`); pass `product`, one sentence on what it sells, when the project has no description. To see only pages to improve, ask again with `source: ["striking_distance"]`: within 24 hours a new `source` or `limit` is free.
 6. Go deeper on the one or two topics that look best. Call `keywords_research` with the topic as the seed and filters instead of reading everything: `max_difficulty: 35`, `min_volume: 100`, `sort: "opportunity"`, `limit: 50`. For the questions a page should answer, the same seed with `focus: "questions"`. For comparison pages, `focus: "comparisons"`.
 7. For the 3 to 5 keywords you would start with, call `serp_results` to see who ranks and what Google shows. `people_also_ask` and `related_searches` are sections for the page. If the top 10 is all very large sites, say so and prefer another keyword.
 8. If free tools show up in the plan (`page_type: free_tool`), offer the `free-tool-ideas` skill for a full list.

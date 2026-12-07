@@ -148,7 +148,8 @@ export const BILLING_POINTS = [
   'Every price is in US dollars. Plans include a monthly amount of usage; one-time credit is spent after it and does not reset.',
   'A paid call is held at its upper estimate, then charged its actual cost. Data tools cost the provider price × 1.28, rounded up to $0.001 with a $0.001 minimum. AI checks, the AI visibility diagnosis and listicle tools have fixed prices.',
   'Every paid response carries cost.charged_usd, cost.included_left_usd and cost.credit_left_usd, plus a result_id you can re-read for free for 30 days with results_get.',
-  'Every paid tool accepts dry_run (price only, free), max_cost_usd (refuse above this amount) and fresh (skip the free 24-hour repeat).',
+  'Every paid tool accepts dry_run (price only, free), max_cost_usd (refuse when the upper estimate of the call, the dry_run price, is above this amount) and fresh (skip the free 24-hour repeat).',
+  'In tool_ideas_find and keywords_opportunities, asking again within 24 hours with only limit, source, relevance or product changed is free: the data was already paid for.',
   'Per-call and daily spend limits are set by the human in the dashboard. A call over a limit returns OVER_SPEND_LIMIT and is not charged.',
   'Scheduled tracking (Growth and above) re-runs rank checks daily or weekly and AI visibility checks weekly. Each run is charged like the same manual call; tracking_get shows the estimate per run.',
   `Link buying: credit converts to Outrank backlink credits at $${BACKLINK_CREDIT_USD.toFixed(2)} each, ${LINK_MIN_ALLOCATION_CREDITS} credits ($${creditsToUsd(LINK_MIN_ALLOCATION_CREDITS)}) or more. Buying credits is two calls: backlinks_quote, then backlinks_allocate with the quote_id and the exact confirm_usd the human approved.`,
@@ -185,7 +186,7 @@ export const ERROR_EXAMPLE = {
 };
 
 export const LIMIT_NOTE =
-  'Over REST and the CLI every row is returned. An argument a tool does not have, a value of the wrong type or a number outside the range in its parameter table is refused with INVALID_REQUEST before anything runs. Inside the range, keywords_research rounds limit to 50, 150, 300 or 500, domain_pages returns at least 10 rows and domain_competitors at least 5; the price follows the limit that is applied.';
+  'Over REST and the CLI every row is returned. An argument a tool does not have, a value of the wrong type or a number outside the range in its parameter table is refused with INVALID_REQUEST before anything runs. Inside the range, keywords_research rounds limit to 50, 150, 300 or 500, domain_competitors returns at least 5 rows, and domain_keywords, domain_pages, backlinks_profile, backlinks_gap and backlinks_list return at least 10: a smaller limit is raised to that minimum; the price follows the limit that is applied.';
 
 export const ACCOUNT_ROUTES: [string, string][] = [
   ['GET /sfa/pricing', 'Plans, credit options, tool prices, the backlink credit rate and both link products. No key needed.'],

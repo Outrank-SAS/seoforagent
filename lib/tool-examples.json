@@ -82,7 +82,7 @@
       "competitors": [
         "waveapps.com"
       ],
-      "limit": 10
+      "limit": 8
     },
     "response": {
       "ok": true,
@@ -104,21 +104,26 @@
           "max_difficulty": 50,
           "max_difficulty_applies_to": "new pages only"
         },
-        "total": 10,
-        "opportunities_found": 182,
-        "opportunities_fitting_seeds": 41,
+        "total": 8,
+        "opportunities_found": 186,
+        "opportunities_fitting_seeds": 44,
         "by_source": {
-          "striking_distance": 96,
-          "competitor_gap": 35,
+          "striking_distance": 100,
+          "competitor_gap": 37,
           "new_topic": 56
         },
-        "keywords_considered": 334,
-        "site_keywords_read": 299,
+        "keywords_considered": 340,
+        "site_keywords_read": 325,
+        "relevance": {
+          "checked": 16,
+          "off_topic_removed": 0,
+          "removed_examples": []
+        },
         "rows": [
           {
             "keyword": "invoice templates",
             "volume": 90500,
-            "total_volume": 100400,
+            "total_volume": 104800,
             "difficulty": 28,
             "winnability": "medium",
             "intent": "informational",
@@ -136,9 +141,21 @@
               {
                 "keyword": "google doc invoice template",
                 "volume": 9900
+              },
+              {
+                "keyword": "google sheets invoice template",
+                "volume": 4400
               }
             ],
-            "score": 78071
+            "score": 81492,
+            "page_keyword_count": 1,
+            "page_keywords": [
+              {
+                "keyword": "sample of invoices",
+                "volume": 5400,
+                "position": 24
+              }
+            ]
           },
           {
             "keyword": "invoice generator tools",
@@ -171,8 +188,8 @@
         ]
       },
       "cost": {
-        "estimate_usd": 0.216,
-        "charged_usd": 0.18,
+        "estimate_usd": 0.25,
+        "charged_usd": 0.21,
         "free_repeat": false,
         "included_left_usd": 8.5,
         "credit_left_usd": 0
@@ -194,7 +211,7 @@
           "est_cost_usd": 0.012
         }
       ],
-      "agent_guidance": "10 of 182 opportunities for freshbooks.com, on-topic first: 96 where a page already ranks between positions 4 and 30, 35 that competitors ra…"
+      "agent_guidance": "8 of 186 opportunities for freshbooks.com, on-topic first: 100 where a page already ranks between positions 4 and 30, 37 that competitors ra…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
@@ -206,7 +223,7 @@
       "competitors": [
         "freshbooks.com"
       ],
-      "limit": 8,
+      "limit": 6,
       "verify": 2
     },
     "response": {
@@ -226,9 +243,9 @@
           "min_volume": 100,
           "max_difficulty": 60
         },
-        "total": 8,
-        "ideas_found": 25,
-        "keywords_considered": 120,
+        "total": 6,
+        "ideas_found": 22,
+        "keywords_considered": 90,
         "topic_keywords": [
           {
             "topic": "invoice",
@@ -236,20 +253,27 @@
           }
         ],
         "verified_in_google": 2,
+        "relevance": {
+          "checked": 45,
+          "off_topic_removed": 1,
+          "removed_examples": [
+            "auto finder invoice price"
+          ]
+        },
         "rows": [
           {
             "idea": "invoice template",
             "tool_type": "template",
             "head_keyword": "invoice template",
             "volume": 90500,
-            "total_volume": 202560,
+            "total_volume": 223810,
             "difficulty": 40,
             "winnability": "medium",
             "cpc": 10.9,
             "trend_yearly_pct": -18,
             "top10_domain_rank": 533,
             "top10_page_referring_domains": 182,
-            "keyword_count": 65,
+            "keyword_count": 41,
             "keywords": [
               {
                 "keyword": "invoice template",
@@ -282,16 +306,16 @@
                 "estimated_traffic": 13
               }
             ],
-            "score": 91153,
+            "score": 100715,
             "serp": {
               "tool_pages_in_top10": 5,
-              "weak_sites_in_top10": 2,
+              "weak_sites_in_top10": 4,
               "rated_sites_in_top10": 8,
-              "verdict": "possible",
+              "verdict": "open",
               "best_weak_site": {
-                "domain": "billitby.com",
-                "position": 4,
-                "domain_rank": 0
+                "domain": "unixcommerce.com",
+                "position": 1,
+                "domain_rank": 201
               },
               "features": [
                 "images",
@@ -300,17 +324,17 @@
               "top": [
                 {
                   "position": 1,
-                  "domain": "wordtemplatesonline.net",
-                  "domain_rank": 427,
+                  "domain": "unixcommerce.com",
+                  "domain_rank": 201,
                   "is_tool_page": false,
-                  "title": "100+ Free Invoice Templates for Every Business"
+                  "title": "12 Printable Invoice Template Options"
                 },
                 {
                   "position": 2,
-                  "domain": "lessaccounting.com",
-                  "domain_rank": 262,
+                  "domain": "invoicesimple.com",
+                  "domain_rank": 343,
                   "is_tool_page": true,
-                  "title": "Free Printable Invoice Templates (PDF)"
+                  "title": "Free Pro Forma Invoice Templates | Download, Edit, Send"
                 }
               ]
             }
@@ -320,14 +344,14 @@
             "tool_type": "generator",
             "head_keyword": "invoice generator",
             "volume": 165000,
-            "total_volume": 169340,
+            "total_volume": 219520,
             "difficulty": 50,
             "winnability": "hard",
             "cpc": 21.78,
             "trend_yearly_pct": 233,
             "top10_domain_rank": 556,
             "top10_page_referring_domains": 204,
-            "keyword_count": 5,
+            "keyword_count": 8,
             "keywords": [
               {
                 "keyword": "invoice generator",
@@ -335,9 +359,9 @@
                 "difficulty": 50
               },
               {
-                "keyword": "invoice generator invoiced",
-                "volume": 3600,
-                "difficulty": 32
+                "keyword": "free invoice generator",
+                "volume": 40500,
+                "difficulty": 50
               }
             ],
             "sources": [
@@ -353,16 +377,16 @@
                 "estimated_traffic": 1
               }
             ],
-            "score": 52919,
+            "score": 68600,
             "serp": {
-              "tool_pages_in_top10": 8,
-              "weak_sites_in_top10": 5,
-              "rated_sites_in_top10": 9,
+              "tool_pages_in_top10": 7,
+              "weak_sites_in_top10": 3,
+              "rated_sites_in_top10": 8,
               "verdict": "open",
               "best_weak_site": {
-                "domain": "simpleinvoicegenerator.net",
-                "position": 1,
-                "domain_rank": 0
+                "domain": "smoothledger.com",
+                "position": 3,
+                "domain_rank": 119
               },
               "features": [
                 "ai_overview",
@@ -371,17 +395,17 @@
               "top": [
                 {
                   "position": 1,
-                  "domain": "simpleinvoicegenerator.net",
-                  "domain_rank": 0,
-                  "is_tool_page": false,
-                  "title": "http://simpleinvoicegenerator.net/"
+                  "domain": "play.google.com",
+                  "domain_rank": 906,
+                  "is_tool_page": true,
+                  "title": "Invoice Generator - Apps on Google Play"
                 },
                 {
                   "position": 2,
-                  "domain": "stubcreator.com",
-                  "domain_rank": 349,
+                  "domain": null,
+                  "domain_rank": null,
                   "is_tool_page": true,
-                  "title": "Free Invoice Generator Tool"
+                  "title": "I've created a 100% free invoice generator with no strings ..."
                 }
               ]
             }
@@ -410,7 +434,7 @@
           "args": {
             "keywords": [
               "markup calculator",
-              "invoice builder free"
+              "estimate template"
             ],
             "location_code": 2840,
             "language_code": "en"
@@ -430,7 +454,7 @@
           "est_cost_usd": 0.001
         }
       ],
-      "agent_guidance": "8 tool ideas from 120 searched tool keywords, best opportunity first. 4 are rated easy, and 1 of the 2 checked in Google have at least 3 sma…"
+      "agent_guidance": "6 tool ideas from 90 searched tool keywords, best opportunity first. 3 are rated easy, and 2 of the 2 checked in Google have at least 3 smal…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
@@ -487,7 +511,8 @@
       "keywords": [
         "invoice maker free"
       ],
-      "ai_overview": true
+      "ai_overview": true,
+      "exact_urls": true
     },
     "response": {
       "ok": true,
@@ -497,6 +522,10 @@
           "language_code": "en"
         },
         "device": "desktop",
+        "exact_urls": {
+          "hidden": 9,
+          "resolved": 9
+        },
         "results": [
           {
             "keyword": "invoice maker free",
@@ -505,16 +534,14 @@
               {
                 "position": 1,
                 "domain": "invoice-generator.com",
-                "url": null,
-                "breadcrumb": "invoice-generator.com",
+                "url": "https://invoice-generator.com/",
                 "title": "Free Invoice Generator",
                 "description": "Create a free invoice online and download a professional PDF. Instant invoice maker with line items, taxes, and a customizable invoice templ…"
               },
               {
                 "position": 2,
                 "domain": "invoicesimple.com",
-                "url": null,
-                "breadcrumb": "invoicesimple.com › invoice-generator",
+                "url": "https://www.invoicesimple.com/invoice-generator",
                 "title": "Free Invoice Generator",
                 "description": "Create professional invoices in seconds with our free online invoice generator. Add details, customize, then sign up to download a PDF, or e…"
               }
@@ -530,8 +557,8 @@
         ]
       },
       "cost": {
-        "estimate_usd": 0.008,
-        "charged_usd": 0.003,
+        "estimate_usd": 0.009,
+        "charged_usd": 0.004,
         "free_repeat": false,
         "included_left_usd": 8.5,
         "credit_left_usd": 0
