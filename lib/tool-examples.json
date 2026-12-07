@@ -106,84 +106,60 @@
         },
         "total": 8,
         "opportunities_found": 186,
-        "opportunities_fitting_seeds": 44,
+        "opportunities_fitting_seeds": 43,
         "by_source": {
           "striking_distance": 100,
           "competitor_gap": 37,
-          "new_topic": 56
+          "new_topic": 55
         },
         "keywords_considered": 340,
         "site_keywords_read": 325,
         "relevance": {
-          "checked": 16,
+          "checked": 24,
           "off_topic_removed": 0,
+          "off_topic_listed_last": 11,
           "removed_examples": []
         },
         "rows": [
           {
-            "keyword": "invoice templates",
-            "volume": 90500,
-            "total_volume": 104800,
-            "difficulty": 28,
-            "winnability": "medium",
+            "keyword": "limited liability corporation",
+            "volume": 201000,
+            "total_volume": 201000,
+            "difficulty": 5,
+            "winnability": "easy",
             "intent": "informational",
-            "cpc": 10.9,
-            "trend_yearly_pct": -18,
+            "cpc": 43.21,
+            "trend_yearly_pct": 83,
             "action": "improve_page",
-            "page_type": "free_tool",
+            "page_type": "article",
             "sources": [
               "striking_distance"
             ],
-            "fits_seeds": true,
-            "current_position": 16,
-            "current_url": "https://www.freshbooks.com/invoice-templates",
-            "related_keywords": [
-              {
-                "keyword": "google doc invoice template",
-                "volume": 9900
-              },
-              {
-                "keyword": "google sheets invoice template",
-                "volume": 4400
-              }
-            ],
-            "score": 81492,
-            "page_keyword_count": 1,
-            "page_keywords": [
-              {
-                "keyword": "sample of invoices",
-                "volume": 5400,
-                "position": 24
-              }
-            ]
+            "fits_seeds": false,
+            "current_position": 26,
+            "current_url": "https://www.freshbooks.com/glossary/small-business/llc",
+            "related_keywords": [],
+            "score": 211637
           },
           {
-            "keyword": "invoice generator tools",
+            "keyword": "how can i start a business",
             "volume": 165000,
             "total_volume": 165000,
-            "difficulty": 59,
-            "winnability": "hard",
-            "intent": "commercial",
-            "cpc": 21.78,
-            "trend_yearly_pct": 233,
+            "difficulty": 38,
+            "winnability": "medium",
+            "intent": "informational",
+            "cpc": 20.51,
+            "trend_yearly_pct": 508,
             "action": "improve_page",
-            "page_type": "free_tool",
+            "page_type": "how_to_guide",
             "sources": [
               "striking_distance"
             ],
-            "fits_seeds": true,
-            "current_position": 23,
-            "current_url": "https://www.freshbooks.com/tools/invoice-generator",
+            "fits_seeds": false,
+            "current_position": 12,
+            "current_url": "https://www.freshbooks.com/hub/business-management/business-startup-checklist",
             "related_keywords": [],
-            "score": 35134,
-            "page_keyword_count": 1,
-            "page_keywords": [
-              {
-                "keyword": "create a invoice for free",
-                "volume": 40500,
-                "position": 28
-              }
-            ]
+            "score": 103596
           }
         ]
       },
@@ -201,8 +177,8 @@
           "tool": "serp_results",
           "args": {
             "keywords": [
-              "invoice templates",
-              "invoice generator tools"
+              "limited liability corporation",
+              "how can i start a business"
             ],
             "location_code": 2840,
             "language_code": "en"
@@ -254,7 +230,7 @@
         ],
         "verified_in_google": 2,
         "relevance": {
-          "checked": 45,
+          "checked": 88,
           "off_topic_removed": 1,
           "removed_examples": [
             "auto finder invoice price"
@@ -308,33 +284,35 @@
             ],
             "score": 100715,
             "serp": {
-              "tool_pages_in_top10": 5,
-              "weak_sites_in_top10": 4,
-              "rated_sites_in_top10": 8,
-              "verdict": "open",
+              "tool_pages_in_top10": 9,
+              "weak_sites_in_top10": 2,
+              "rated_sites_in_top10": 10,
+              "verdict": "possible",
               "best_weak_site": {
-                "domain": "unixcommerce.com",
-                "position": 1,
-                "domain_rank": 201
+                "domain": "invoicequick.com",
+                "position": 6,
+                "domain_rank": 205
               },
               "features": [
                 "images",
                 "ai_overview"
               ],
+              "source": "stored",
+              "stored_date": "2026-11-20",
               "top": [
                 {
                   "position": 1,
-                  "domain": "unixcommerce.com",
-                  "domain_rank": 201,
-                  "is_tool_page": false,
-                  "title": "12 Printable Invoice Template Options"
+                  "domain": "adobe.com",
+                  "domain_rank": 784,
+                  "is_tool_page": true,
+                  "title": "Free Invoice Templates | Adobe Express"
                 },
                 {
                   "position": 2,
-                  "domain": "invoicesimple.com",
-                  "domain_rank": 343,
+                  "domain": "canva.com",
+                  "domain_rank": 690,
                   "is_tool_page": true,
-                  "title": "Free Pro Forma Invoice Templates | Download, Edit, Send"
+                  "title": "Free, printable, professional invoice templates to customize"
                 }
               ]
             }
@@ -379,33 +357,30 @@
             ],
             "score": 68600,
             "serp": {
-              "tool_pages_in_top10": 7,
-              "weak_sites_in_top10": 3,
-              "rated_sites_in_top10": 8,
-              "verdict": "open",
-              "best_weak_site": {
-                "domain": "smoothledger.com",
-                "position": 3,
-                "domain_rank": 119
-              },
+              "tool_pages_in_top10": 10,
+              "weak_sites_in_top10": 0,
+              "rated_sites_in_top10": 10,
+              "verdict": "crowded",
+              "best_weak_site": null,
               "features": [
-                "ai_overview",
                 "related_searches"
               ],
+              "source": "stored",
+              "stored_date": "2026-11-20",
               "top": [
                 {
                   "position": 1,
-                  "domain": "play.google.com",
-                  "domain_rank": 906,
+                  "domain": "invoice-generator.com",
+                  "domain_rank": 286,
                   "is_tool_page": true,
-                  "title": "Invoice Generator - Apps on Google Play"
+                  "title": "Free Invoice Generator"
                 },
                 {
                   "position": 2,
-                  "domain": null,
-                  "domain_rank": null,
+                  "domain": "wise.com",
+                  "domain_rank": 573,
                   "is_tool_page": true,
-                  "title": "I've created a 100% free invoice generator with no strings ..."
+                  "title": "Free Invoice Generator | How to Create an Invoice Online"
                 }
               ]
             }
@@ -421,7 +396,7 @@
       },
       "cost": {
         "estimate_usd": 0.132,
-        "charged_usd": 0.109,
+        "charged_usd": 0.111,
         "free_repeat": false,
         "included_left_usd": 8.5,
         "credit_left_usd": 0
@@ -434,7 +409,7 @@
           "args": {
             "keywords": [
               "markup calculator",
-              "estimate template"
+              "receipt scanner"
             ],
             "location_code": 2840,
             "language_code": "en"
@@ -454,7 +429,7 @@
           "est_cost_usd": 0.001
         }
       ],
-      "agent_guidance": "6 tool ideas from 90 searched tool keywords, best opportunity first. 3 are rated easy, and 2 of the 2 checked in Google have at least 3 smal…"
+      "agent_guidance": "6 tool ideas from 90 searched tool keywords, best opportunity first. 1 are rated easy, and 0 of the 2 checked in Google have at least 3 smal…"
     },
     "note": "A real response. Lists are cut to 2 items and long text is shortened; the wallet numbers are placeholders."
   },
