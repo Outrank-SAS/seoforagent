@@ -16,7 +16,7 @@ const CALLS: [string, ToolArgs][] = [
   ['keywords_opportunities', { domain: 'freshbooks.com', seeds: ['invoicing software', 'expense tracking'], competitors: ['waveapps.com'], limit: 8 }],
   ['tool_ideas_find', { topics: ['invoice'], competitors: ['freshbooks.com'], limit: 6, verify: 2 }],
   ['keywords_metrics', { keywords: ['invoice generator', 'receipt maker'] }],
-  ['serp_results', { keywords: ['invoice maker free'], ai_overview: true, exact_urls: true }],
+  ['serp_results', { keywords: ['invoice maker free'], ai_overview: true }],
   ['serp_competitors', { keywords: ['invoice generator', 'invoice template'] }],
   ['locations_search', { q: 'germany' }],
   ['domain_overview', { domain: 'freshbooks.com' }],

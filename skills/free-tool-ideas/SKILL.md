@@ -32,7 +32,7 @@ Keep a running total of `cost.charged_usd`. Every paid tool accepts `dry_run: tr
 
 1. Open the backlog and take the first row with status `todo`. Mark it `building`.
 2. Get the words for the page. If the row has a proof page, call `domain_keywords` with that competitor's `domain`, `url_contains` set to the path of the proof page, and `limit: 30`: these are all the searches that one tool page ranks for. Without a proof page, call `keywords_research` with the head keyword as the seed, `mode: "suggestions"`, `limit: 50`.
-3. Call `serp_results` with the head keyword. Read the top results to see what the tool must do to be better than what ranks, and take `people_also_ask` for the questions to answer under the tool.
+3. Call `serp_results` with the head keyword. Read the top results to see what the tool must do to be better than what ranks, and take `people_also_ask` for the questions to answer under the tool. Look at `source` first: `stored` means the rows are the last stored Google page (its date is in `stored_date`), and `live_unchecked` means there was nothing to compare the live page with, so trust it less.
 4. Optional, when it is not clear what the competing tool does: `page_audit` with the proof page URL and `content: true` returns its text.
 5. Build the tool in the site's own stack, following the patterns of the existing tools or pages:
    - The tool works without an account and gives its answer on the same page.
