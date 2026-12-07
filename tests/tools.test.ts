@@ -5,6 +5,18 @@ import { keyFromAuthorization, keyFromPath } from '@/lib/mcp';
 import { TOOLS, TOOL_BY_NAME, buildRequest, toolAnnotations } from '@/lib/tools';
 
 const EXPECTED_TOOLS = [
+  'guide_get',
+  'keywords_opportunities',
+  'tool_ideas_find',
+  'locations_search',
+  'domain_pages',
+  'domain_competitors',
+  'domains_traffic',
+  'domain_history',
+  'page_audit',
+  'backlinks_list',
+  'backlinks_history',
+  'backlinks_bulk',
   'whoami',
   'wallet_get',
   'pricing_get',
@@ -90,6 +102,18 @@ const EXPECTED_ROUTES: Record<string, { method: string; path: string }> = {
   backlinks_placements: { method: 'GET', path: '/sfa/projects/prj_1/backlinks/placements' },
   backlinks_quote: { method: 'POST', path: '/sfa/projects/prj_1/backlinks/quote' },
   backlinks_allocate: { method: 'POST', path: '/sfa/projects/prj_1/backlinks/allocate' },
+  guide_get: { method: 'GET', path: '/sfa/guide' },
+  keywords_opportunities: { method: 'POST', path: '/sfa/keywords/opportunities' },
+  tool_ideas_find: { method: 'POST', path: '/sfa/tool-ideas' },
+  locations_search: { method: 'GET', path: '/sfa/locations' },
+  domain_pages: { method: 'POST', path: '/sfa/domains/pages' },
+  domain_competitors: { method: 'POST', path: '/sfa/domains/competitors' },
+  domains_traffic: { method: 'POST', path: '/sfa/domains/traffic' },
+  domain_history: { method: 'POST', path: '/sfa/domains/history' },
+  page_audit: { method: 'POST', path: '/sfa/pages/audit' },
+  backlinks_list: { method: 'POST', path: '/sfa/backlinks/list' },
+  backlinks_history: { method: 'POST', path: '/sfa/backlinks/history' },
+  backlinks_bulk: { method: 'POST', path: '/sfa/backlinks/bulk' },
 };
 
 const SAMPLE_ARGS = { project_id: 'prj_1', result_id: 'res_1', page_id: 'lst_1', quote_id: 'q_1' };

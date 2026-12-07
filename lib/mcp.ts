@@ -3,17 +3,21 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { callBackend } from './backend';
 import { SITE_URL } from './config';
+import { guidePayload } from './docs';
 import { envelopeText } from './format';
 import { authChallenge, CORS_HEADERS, isOAuthToken, type McpSurface, tokenIsRejected } from './oauth';
 import { isListed, LISTED_INSTRUCTIONS, listedAnnotations, sanitizeListedEnvelope, surfaceTools } from './surfaces';
 import { buildRequest, toolAnnotations, type ToolArgs, type ToolDefinition } from './tools';
 
 export const MCP_SERVER_NAME = 'seoforagent';
-export const MCP_SERVER_VERSION = '0.1.0';
+export const MCP_SERVER_VERSION = '0.2.0';
 
 export const MCP_INSTRUCTIONS = [
-  'SEOforAgent gives you the real Google Search Console data of every site the human owns, SEO data, AI visibility checks, listicle hunting and link buying (backlinks and listicle placements), priced in US dollars.',
+  'SEOforAgent gives you keyword research, free tool ideas, keyword plans, live Google results, the traffic, pages and backlinks of any domain, on-page checks, the real Google Search Console data of every site the human owns, AI visibility checks, listicle hunting and link buying (backlinks and listicle placements), priced in US dollars.',
   '- Call whoami first. If the key is not active or has no plan, show the human the link it returns and stop until they say it is done.',
+  '- Not sure which tool to use? Call guide_get (free): it maps each job to a tool, and guide_get with recipe gives the exact calls for free tool ideas ("free-tools"), a keyword plan ("keyword-plan"), a competitor teardown ("competitor-teardown") and link prospects ("link-prospects"). guide_get with tool returns the parameters, the returned fields and a real example of that tool.',
+  '- For "what free tools should I build" call tool_ideas_find. For "what should I write" or "which keywords" call keywords_opportunities, then keywords_research to go deeper. To study any site use domain_overview, domain_pages, domain_keywords and backlinks_list.',
+  '- Filter inside the call (min_volume, max_difficulty, include, exclude, focus, url_contains, max_position) instead of reading every row. Data is per country: pass location_code and language_code, found with locations_search.',
   '- Start SEO work from Search Console, which is free: gsc_overview for every site, gsc_insights for what moved and what to do on one site, gsc_performance for any custom report, gsc_inspect_url for indexing. If it is not connected, offer gsc_connect first and give the human the link.',
   '- Every paid response reports cost.charged_usd and the balances left. Use dry_run: true to see a price first and max_cost_usd to cap a call. Ask the human before any single call over $2.',
   '- The same call within 24 hours is free. Pass fresh: true only when the human needs new data.',
@@ -71,6 +75,10 @@ const callTool = async (
   args: ToolArgs,
   context: { key: string | null; forwardedFor?: string; signal?: AbortSignal; surface?: McpSurface },
 ): Promise<Record<string, unknown>> => {
+  if (tool.local) {
+    const { ok, data, guidance } = guidePayload(args);
+    return ok ? { ok: true, data, agent_guidance: guidance } : { ok: false, error: { code: 'NOT_FOUND', message: guidance, details: data }, agent_guidance: guidance };
+  }
   if (!context.key && !tool.public) return NO_KEY_ENVELOPE;
   let request;
   try {

@@ -5,22 +5,41 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { CodeBlock } from '@/components/ui';
 import { MCP_URL, PUBLIC_API_BASE, SITE_URL } from '@/lib/config';
-import { ACCOUNT_ROUTES, BILLING_POINTS, CURL_EXAMPLES, ERROR_CODES, KIND_LABELS, docsMarkdown, routeOf, toolParams, toolsByArea } from '@/lib/docs';
+import {
+  ACCOUNT_ROUTES,
+  BILLING_POINTS,
+  CURL_EXAMPLES,
+  ERROR_CODES,
+  KIND_LABELS,
+  LOCAL_ROUTE_LABEL,
+  docsMarkdown,
+  exampleCall,
+  exampleOf,
+  routeOf,
+  toolParams,
+  toolsByArea,
+} from '@/lib/docs';
+import { AGENT_RULES, ENVELOPE_FIELDS, JOB_GUIDE, MARKETS, NOT_COVERED, NOT_COVERED_NOTE, RECIPES, priceOf, recipeCall } from '@/lib/guide';
 import { FALLBACK_PLANS } from '@/lib/pricing';
 import { AGENTS, KEY_PLACEHOLDER, setupPrompt } from '@/lib/setup';
 import { AREA_LABELS, TOOLS } from '@/lib/tools';
 
 export const metadata: Metadata = {
   title: 'Docs',
-  description: `Connect SEOforAgent to Claude Code, Codex, Cursor, the Claude app or ChatGPT, learn how billing works, and see all ${TOOLS.length} tools and the REST API.`,
+  description: `Connect SEOforAgent to Claude Code, Codex, Cursor, the Claude app or ChatGPT, find the right tool for each SEO job, follow step-by-step recipes, and see all ${TOOLS.length} tools with their parameters, returned fields and examples.`,
   alternates: { canonical: '/docs', types: { 'text/markdown': '/docs.md' } },
 };
 
 const NAV = [
   { id: 'quickstart', label: 'Quickstart' },
+  { id: 'guide', label: 'Which tool for which job' },
+  { id: 'recipes', label: 'Recipes' },
   { id: 'billing', label: 'How billing works' },
   { id: 'errors', label: 'Errors' },
+  { id: 'responses', label: 'Response format' },
+  { id: 'markets', label: 'Countries and languages' },
   { id: 'tools', label: 'Tools' },
+  { id: 'not-covered', label: 'Not covered' },
   { id: 'rest', label: 'REST API' },
 ];
 
@@ -68,8 +87,9 @@ const DocsPage = () => (
       <main id="main" className="prose-docs min-w-0">
         <h1 className="text-4xl font-semibold tracking-tight">Docs</h1>
         <p className="text-lg">
-          SEOforAgent gives your AI agent keyword and search data, AI visibility checks, a listicle hunt, and backlinks and listicle placements bought through Outrank, over
-          MCP or REST. Every call is priced in US dollars.
+          SEOforAgent gives your AI agent keyword research, free tool ideas, a keyword plan for any site, live Google results, the traffic, pages and backlinks of any
+          domain, on-page checks, your own Search Console data, AI visibility checks, a listicle hunt, and backlinks and listicle placements bought through Outrank, over MCP
+          or REST. Every call is priced in US dollars.
         </p>
 
         <h2 id="quickstart">Quickstart</h2>
@@ -105,6 +125,84 @@ const DocsPage = () => (
         <div className="my-3">
           <CodeBlock code={setupPrompt()} label="Setup prompt" />
         </div>
+
+        <h2 id="guide">Which tool for which job</h2>
+        <p>
+          Find the job, call the tool. Over MCP, the free tool <a href="#tool-guide_get">guide_get</a> returns this table, any recipe, or one tool with its parameters, returned
+          fields and an example, so an agent never has to leave the session to read the docs.
+        </p>
+        <ul>
+          {AGENT_RULES.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
+        {JOB_GUIDE.map((group) => (
+          <section key={group.title}>
+            <h3>{group.title}</h3>
+            <div className="my-3 overflow-x-auto rounded-xl border border-line">
+              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                <caption className="sr-only">{group.title}</caption>
+                <thead className="bg-surface">
+                  <tr>
+                    <th scope="col" className="p-3">
+                      To do this
+                    </th>
+                    <th scope="col" className="p-3">
+                      Call
+                    </th>
+                    <th scope="col" className="p-3">
+                      With
+                    </th>
+                    <th scope="col" className="p-3">
+                      Price
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.rows.map((row) => (
+                    <tr key={`${row.job}-${row.tool}`} className="border-t border-line">
+                      <td className="p-3 align-top text-ink">{row.job}</td>
+                      <td className="p-3 align-top font-mono text-xs">
+                        <a href={`#tool-${row.tool}`}>{row.tool}</a>
+                      </td>
+                      <td className="p-3 align-top font-mono text-xs text-muted">{row.how ?? ''}</td>
+                      <td className="p-3 align-top text-muted">{priceOf(row.tool)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))}
+
+        <h2 id="recipes">Recipes</h2>
+        <p>Step-by-step calls for the jobs agents are asked for most. Replace the example domains and phrases with your own.</p>
+        {RECIPES.map((recipe) => (
+          <section key={recipe.id} id={`recipe-${recipe.id}`} className="scroll-mt-20">
+            <h3>{recipe.title}</h3>
+            <p>
+              <span className="font-semibold text-ink">When:</span> {recipe.when} <span className="font-semibold text-ink">Expected spend:</span> {recipe.spend}.
+            </p>
+            <ol>
+              {recipe.steps.map((step) => {
+                const call = recipeCall(step);
+                return (
+                  <li key={step.text}>
+                    {step.text}
+                    {call ? (
+                      <div className="not-prose my-2">
+                        <CodeBlock code={call} label="Call" dark />
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ol>
+            <p>
+              <span className="font-semibold text-ink">Show the human:</span> {recipe.present}
+            </p>
+          </section>
+        ))}
 
         <h2 id="billing">How billing works</h2>
         <div className="my-4 overflow-x-auto rounded-xl border border-line">
@@ -167,10 +265,66 @@ const DocsPage = () => (
           </table>
         </div>
 
+        <h2 id="responses">Response format</h2>
+        <p>
+          Every response is a JSON envelope with the same fields. Over MCP, long lists are trimmed in the text and the full envelope is in <code>structuredContent</code>.
+        </p>
+        <div className="my-3 overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+            <caption className="sr-only">Response fields</caption>
+            <tbody>
+              {ENVELOPE_FIELDS.map(([field, meaning]) => (
+                <tr key={field} className="border-t border-line first:border-t-0">
+                  <th scope="row" className="p-3 align-top font-mono font-medium">
+                    {field}
+                  </th>
+                  <td className="p-3 text-muted">{meaning}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="markets">Countries and languages</h2>
+        <p>
+          Keyword, domain and search result data is per country and language. Pass <code>location_code</code> and <code>language_code</code> to any data tool; without them
+          the project market or the United States in English is used. <a href="#tool-locations_search">locations_search</a> (free) finds the codes for any of the 94 countries
+          covered.
+        </p>
+        <div className="my-3 overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+            <caption className="sr-only">Common markets</caption>
+            <thead className="bg-surface">
+              <tr>
+                <th scope="col" className="p-3">
+                  Country
+                </th>
+                <th scope="col" className="p-3">
+                  location_code
+                </th>
+                <th scope="col" className="p-3">
+                  language_code
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {MARKETS.map(([country, code, language]) => (
+                <tr key={country} className="border-t border-line">
+                  <th scope="row" className="p-3 font-medium">
+                    {country}
+                  </th>
+                  <td className="p-3 font-mono">{code}</td>
+                  <td className="p-3 font-mono">{language}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         <h2 id="tools">Tools</h2>
         <p>
-          {TOOLS.length} tools. Every response is a JSON envelope with <code>ok</code>, <code>data</code> or <code>error</code>, <code>cost</code>, <code>result_id</code>,{' '}
-          <code>next_actions</code> and <code>agent_guidance</code>. Over MCP, long lists are trimmed in the text and the full envelope is in <code>structuredContent</code>.
+          {TOOLS.length} tools. For each one: what it does, its price, its route, the fields it returns under <code>data</code>, its parameters and, for data tools, a real
+          example with the rows cut to two.
         </p>
         {toolsByArea().map(([area, tools]) => (
           <section key={area} aria-labelledby={`area-${area}`}>
@@ -178,17 +332,23 @@ const DocsPage = () => (
             <div className="flex flex-col gap-4">
               {tools.map((tool) => {
                 const params = toolParams(tool);
+                const example = exampleOf(tool);
                 return (
                   <article key={tool.name} id={`tool-${tool.name}`} className="scroll-mt-20 rounded-xl border border-line p-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 className="font-mono text-base font-semibold text-ink">{tool.name}</h4>
                       <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${KIND_STYLES[tool.kind]}`}>{KIND_LABELS[tool.kind]}</span>
-                      <span className="font-mono text-xs break-all text-muted">{routeOf(tool)}</span>
+                      <span className="font-mono text-xs break-all text-muted">{tool.local ? LOCAL_ROUTE_LABEL : routeOf(tool)}</span>
                     </div>
                     <p className="text-sm">{tool.description}</p>
                     <p className="text-sm">
                       <span className="font-semibold text-ink">Price:</span> {tool.price}
                     </p>
+                    {tool.returns ? (
+                      <p className="text-sm">
+                        <span className="font-semibold text-ink">Returns:</span> {tool.returns.replace(/`/g, '')}
+                      </p>
+                    ) : null}
                     {params.length > 0 ? (
                       <details className="mt-2">
                         <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink">Parameters ({params.length})</summary>
@@ -211,12 +371,30 @@ const DocsPage = () => (
                         </div>
                       </details>
                     ) : null}
+                    {example ? (
+                      <details className="mt-1">
+                        <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-ink">Example call and response</summary>
+                        <div className="flex flex-col gap-2">
+                          <CodeBlock code={exampleCall(tool, example.args)} label="Call" dark />
+                          <CodeBlock code={JSON.stringify(example.response, null, 2)} label="Response" dark />
+                          {example.note ? <p className="text-sm">{example.note}</p> : null}
+                        </div>
+                      </details>
+                    ) : null}
                   </article>
                 );
               })}
             </div>
           </section>
         ))}
+
+        <h2 id="not-covered">Not covered</h2>
+        <ul>
+          {NOT_COVERED.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p>{NOT_COVERED_NOTE}</p>
 
         <h2 id="rest">REST API</h2>
         <p>

@@ -1,8 +1,10 @@
 import type { z } from 'zod';
 import { MCP_URL, PUBLIC_API_BASE, SITE_URL } from './config';
 import { BACKLINK_CREDIT_USD, FALLBACK_PLANS, LINK_EXAMPLE_DR, LINK_MIN_ALLOCATION_CREDITS, LINK_PRODUCTS, creditsToUsd, linkCredits, linkPriceUsd } from './pricing';
+import { AGENT_RULES, ENVELOPE_FIELDS, JOB_GUIDE, MARKETS, NOT_COVERED, NOT_COVERED_NOTE, RECIPES, priceOf, type Recipe } from './guide';
 import { AGENTS, KEY_PLACEHOLDER, setupPrompt } from './setup';
-import { AREA_LABELS, TOOLS, type ToolArea, type ToolDefinition } from './tools';
+import { TOOL_EXAMPLES, type ToolExample } from './tool-examples';
+import { AREA_LABELS, TOOL_BY_NAME, TOOLS, type ToolArea, type ToolArgs, type ToolDefinition } from './tools';
 
 export interface ParamDoc {
   name: string;
@@ -57,6 +59,82 @@ export const toolsByArea = (): [ToolArea, ToolDefinition[]][] => {
   const map = new Map<ToolArea, ToolDefinition[]>();
   for (const tool of TOOLS) map.set(tool.area, [...(map.get(tool.area) ?? []), tool]);
   return [...map.entries()];
+};
+
+export const LOCAL_ROUTE_LABEL = 'Answered by the MCP server and the CLI. Over REST, read /docs.md instead';
+
+export const exampleOf = (tool: ToolDefinition): ToolExample | null => TOOL_EXAMPLES[tool.name] ?? null;
+
+export const exampleCall = (tool: ToolDefinition, args: ToolArgs): string => `${tool.name} ${JSON.stringify(args)}`;
+
+export const recipeMarkdown = (recipe: Recipe): string[] => {
+  const lines: string[] = [`### ${recipe.title}`, '', `When: ${recipe.when} Expected spend: ${recipe.spend}.`, ''];
+  recipe.steps.forEach((step, index) => {
+    lines.push(`${index + 1}. ${step.text}`);
+    if (step.tool) lines.push('', '   ```json', `   ${step.tool} ${JSON.stringify(step.args ?? {})}`, '   ```', '');
+  });
+  lines.push('', `Show the human: ${recipe.present}`, '');
+  return lines;
+};
+
+export const guidePayload = (args: ToolArgs = {}): { data: Record<string, unknown>; guidance: string; ok: boolean } => {
+  const toolName = typeof args.tool === 'string' ? args.tool.trim() : '';
+  const recipeId = typeof args.recipe === 'string' ? args.recipe.trim() : '';
+  if (toolName) {
+    const tool = TOOL_BY_NAME.get(toolName);
+    if (!tool) {
+      return {
+        ok: false,
+        data: { unknown_tool: toolName, tools: TOOLS.map((entry) => entry.name) },
+        guidance: 'No tool has that name. Pick one from tools and call guide_get again.',
+      };
+    }
+    const example = exampleOf(tool);
+    return {
+      ok: true,
+      data: {
+        name: tool.name,
+        title: tool.title,
+        kind: KIND_LABELS[tool.kind],
+        price: tool.price,
+        route: tool.local ? LOCAL_ROUTE_LABEL : routeOf(tool),
+        description: tool.description,
+        parameters: toolParams(tool),
+        returns: tool.returns ?? null,
+        example: example ? { args: example.args, response: example.response, ...(example.note ? { note: example.note } : {}) } : null,
+      },
+      guidance: 'returns lists the fields under data in the response. The example is a real call with its rows cut to two. Paid tools also accept dry_run, max_cost_usd and fresh.',
+    };
+  }
+  if (recipeId) {
+    const recipe = RECIPES.find((entry) => entry.id === recipeId);
+    if (!recipe) {
+      return {
+        ok: false,
+        data: { unknown_recipe: recipeId, recipes: RECIPES.map((entry) => entry.id) },
+        guidance: 'No recipe has that id. Pick one from recipes and call guide_get again.',
+      };
+    }
+    return {
+      ok: true,
+      data: { id: recipe.id, title: recipe.title, when: recipe.when, spend: recipe.spend, steps: recipe.steps, present: recipe.present },
+      guidance: 'Run the steps in order, replacing the example domains and phrases with the human own. Tell the human the expected spend first, and stop to ask before going over it.',
+    };
+  }
+  return {
+    ok: true,
+    data: {
+      rules: AGENT_RULES,
+      jobs: JOB_GUIDE.map((group) => ({
+        group: group.title,
+        rows: group.rows.map((row) => ({ job: row.job, tool: row.tool, ...(row.how ? { how: row.how } : {}), price: priceOf(row.tool) })),
+      })),
+      recipes: RECIPES.map((recipe) => ({ id: recipe.id, title: recipe.title, when: recipe.when, spend: recipe.spend })),
+      markets: MARKETS.map(([country, location_code, language_code]) => ({ country, location_code, language_code })),
+      not_covered: NOT_COVERED,
+    },
+    guidance: 'Find the job in jobs and use its tool. Call guide_get with recipe for the exact calls of a multi-step job, or with tool for the parameters, returned fields and an example of one tool.',
+  };
 };
 
 export const routeOf = (tool: ToolDefinition): string => {
@@ -143,7 +221,24 @@ export const docsMarkdown = (): string => {
   const parts: string[] = [];
   parts.push('# SEOforAgent docs', '');
   parts.push(
-    'SEOforAgent is the SEO tool for AI agents, by Outrank. Connect it to Claude, ChatGPT, Codex or Cursor over MCP and your agent gets keyword and search data, AI visibility checks across ChatGPT, Perplexity, Gemini and Claude, a listicle hunt, and backlinks and listicle placements bought through Outrank. Every call is priced in US dollars.',
+    'SEOforAgent is the SEO tool for AI agents, by Outrank. Connect it to Claude, ChatGPT, Codex or Cursor over MCP and your agent gets keyword research, free tool ideas, a keyword plan for any site, live Google results, traffic, pages and backlinks of any domain, on-page checks, your own Google Search Console data, AI visibility checks across ChatGPT, Perplexity, Gemini and Claude, a listicle hunt, and backlinks and listicle placements bought through Outrank. Every call is priced in US dollars.',
+    '',
+  );
+  parts.push('## Start here if you are an agent', '');
+  AGENT_RULES.forEach((rule) => parts.push(`- ${rule}`));
+  parts.push('', 'Over MCP, the free tool `guide_get` returns this page in pieces: the job table, one recipe, or one tool with its parameters, returned fields and an example.', '');
+  parts.push('## Which tool for which job', '');
+  for (const group of JOB_GUIDE) {
+    parts.push(`### ${group.title}`, '');
+    parts.push(mdTable(['To do this', 'Call', 'With', 'Price'], group.rows.map((row) => [row.job, `\`${row.tool}\``, row.how ?? '', priceOf(row.tool)])), '');
+  }
+  parts.push('## Recipes', '', 'Step-by-step calls for the jobs agents are asked for most. Replace the example domains and phrases with your own.', '');
+  for (const recipe of RECIPES) parts.push(...recipeMarkdown(recipe));
+  parts.push('## Countries and languages', '');
+  parts.push(
+    'Keyword, domain and search result data is per country and language. Pass `location_code` and `language_code` to any data tool; without them the project market or the United States in English is used. `locations_search` (free) finds the codes for any of the 94 countries covered.',
+    '',
+    mdTable(['Country', 'location_code', 'language_code'], MARKETS.map(([country, code, language]) => [country, String(code), `"${language}"`])),
     '',
   );
   parts.push('## Quickstart', '');
@@ -170,17 +265,28 @@ export const docsMarkdown = (): string => {
   BILLING_POINTS.forEach((point) => parts.push(`- ${point}`));
   parts.push('');
   parts.push('### Errors', '', mdTable(['Code', 'Meaning'], ERROR_CODES), '');
-  parts.push('## Tools', '', `${TOOLS.length} tools. Every response is a JSON envelope: \`ok\`, \`data\` or \`error\`, \`cost\`, \`result_id\`, \`next_actions\`, \`agent_guidance\`.`, '');
+  parts.push('## Response format', '', 'Every response is a JSON envelope with the same fields.', '');
+  parts.push(mdTable(['Field', 'Meaning'], ENVELOPE_FIELDS.map(([field, meaning]) => [`\`${field}\``, meaning])), '');
+  parts.push('## Tools', '', `${TOOLS.length} tools. For each one: what it does, its price, its route, the fields it returns under \`data\`, its parameters and, for data tools, a real example with the rows cut to two.`, '');
   for (const [area, tools] of toolsByArea()) {
     parts.push(`### ${AREA_LABELS[area]}`, '');
     for (const tool of tools) {
-      parts.push(`#### \`${tool.name}\``, '', `${KIND_LABELS[tool.kind]}. Price: ${tool.price}. Route: \`${routeOf(tool)}\``, '', tool.description, '');
+      parts.push(`#### \`${tool.name}\``, '', `${KIND_LABELS[tool.kind]}. Price: ${tool.price}. Route: ${tool.local ? LOCAL_ROUTE_LABEL : `\`${routeOf(tool)}\``}`, '', tool.description, '');
+      if (tool.returns) parts.push(`Returns: ${tool.returns}`, '');
       const params = toolParams(tool);
       if (params.length > 0) {
         parts.push(mdTable(['Parameter', 'Type', 'Required', 'Description'], params.map((param) => [`\`${param.name}\``, `\`${param.type}\``, param.required ? 'yes' : 'no', param.description])), '');
       }
+      const example = exampleOf(tool);
+      if (example) {
+        parts.push('Example call:', '', '```json', exampleCall(tool, example.args), '```', '', 'Example response:', '', '```json', JSON.stringify(example.response, null, 2), '```', '');
+        if (example.note) parts.push(example.note, '');
+      }
     }
   }
+  parts.push('## Not covered', '');
+  NOT_COVERED.forEach((item) => parts.push(`- ${item}`));
+  parts.push('', NOT_COVERED_NOTE, '');
   parts.push('## REST API', '');
   parts.push(
     `Base URL: \`${PUBLIC_API_BASE}\`. Send the key as \`Authorization: Bearer <key>\`. Paid routes take \`dry_run\`, \`max_cost_usd\` and \`fresh\` in the JSON body. Every tool above maps to the route shown with it; GET routes take their parameters as query strings, with arrays comma-separated.`,

@@ -23,7 +23,7 @@ const OUTCOMES = [
   {
     title: 'Rank on Google',
     body: 'Connect Google Search Console once and your agent reads the real clicks of every site you own, sees which pages and queries moved, then finds the keywords you can win and plans the links that move them.',
-    tools: ['gsc_overview', 'gsc_insights', 'keywords_research', 'serp_results', 'rank_check', 'backlinks_suggest'],
+    tools: ['gsc_overview', 'gsc_insights', 'keywords_opportunities', 'tool_ideas_find', 'serp_results', 'backlinks_suggest'],
   },
   {
     title: 'Get cited by AI',
@@ -40,10 +40,22 @@ const CAPABILITIES = [
     href: '/docs#tool-gsc_overview',
   },
   {
-    title: 'SEO data',
-    body: 'Keyword research, live Google results, domain traffic, backlink profiles and rank checks, from the same provider the big tools use.',
-    price: 'From $0.004 a lookup',
-    href: '/docs#tool-keywords_research',
+    title: 'Free tool ideas',
+    body: 'Finds the calculators, generators, checkers and templates people search for around your product, shows the competitor page that proves each one, and checks in Google which ones a small site can win.',
+    price: 'About $0.15 a run',
+    href: '/docs#recipe-free-tools',
+  },
+  {
+    title: 'Keyword plan',
+    body: 'One ranked list of pages to improve and pages to create, from the keywords you almost rank for, the ones your competitors win and new topics, each with the kind of page to make.',
+    price: 'About $0.25 a run',
+    href: '/docs#recipe-keyword-plan',
+  },
+  {
+    title: 'SEO data on any site',
+    body: 'Keyword research with filters, live Google results with the AI Overview, the pages, keywords and traffic history of any domain, backlink lists, and on-page checks.',
+    price: 'From $0.001 a lookup',
+    href: '/docs#guide',
   },
   {
     title: 'Listicle hunt',
@@ -220,7 +232,7 @@ const HomePage = async () => {
 
         <section aria-labelledby="capabilities" className="mx-auto max-w-6xl px-4 pt-28 sm:px-6">
           <SectionHeading id="capabilities" title="What your agent can do" subtitle="Real data, real lists, real links. Priced per call in dollars." />
-          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {CAPABILITIES.map((item) => (
               <Link
                 key={item.title}

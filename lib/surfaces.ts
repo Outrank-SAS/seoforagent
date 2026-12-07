@@ -10,6 +10,18 @@ export const LISTED_EXCLUDED_TOOLS = [
   'backlinks_placements',
   'backlinks_quote',
   'backlinks_allocate',
+  'guide_get',
+  'keywords_opportunities',
+  'tool_ideas_find',
+  'locations_search',
+  'domain_pages',
+  'domain_competitors',
+  'domains_traffic',
+  'domain_history',
+  'page_audit',
+  'backlinks_list',
+  'backlinks_history',
+  'backlinks_bulk',
 ];
 
 const PAID_NOTE = 'Uses account credit; the response reports the amount charged. Repeating the same request within 24 hours is free.';
