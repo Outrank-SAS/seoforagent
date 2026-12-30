@@ -19,6 +19,7 @@ const NEW_TOOLS = [
   'backlinks_list',
   'backlinks_history',
   'backlinks_bulk',
+  'ai_facts_check',
 ];
 
 describe('docs for agents', () => {

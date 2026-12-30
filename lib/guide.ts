@@ -80,6 +80,7 @@ export const JOB_GUIDE: JobGroup[] = [
     rows: [
       { job: 'Check whether ChatGPT, Perplexity, Gemini and Claude mention a brand', tool: 'ai_visibility_check' },
       { job: 'Find out why they leave it out and what to do', tool: 'ai_visibility_diagnose' },
+      { job: 'Find what AI assistants get wrong about a brand, and the page it comes from', tool: 'ai_facts_check' },
       { job: 'Find "best X" lists to get a product added to', tool: 'listicles_find' },
     ],
   },

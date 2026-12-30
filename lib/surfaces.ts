@@ -22,6 +22,7 @@ export const LISTED_EXCLUDED_TOOLS = [
   'backlinks_list',
   'backlinks_history',
   'backlinks_bulk',
+  'ai_facts_check',
 ];
 
 export const LISTED_EXCLUDED_ARGS: Record<string, string[]> = {

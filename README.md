@@ -63,7 +63,7 @@ These apps cannot set headers, so the key goes in the URL: `https://seoforagent.
 | Domains and pages | `domain_overview`, `domain_keywords`, `domain_pages`, `domain_competitors`, `domains_traffic`, `domain_history`, `page_audit` |
 | Rank tracking | `rank_check`, `rank_history` |
 | Scheduled tracking | `tracking_get`, `tracking_set` |
-| AI visibility | `ai_visibility_check`, `ai_visibility_diagnose`, `ai_visibility_report` |
+| AI visibility | `ai_visibility_check`, `ai_visibility_diagnose`, `ai_facts_check`, `ai_visibility_report` |
 | Listicle hunt | `listicles_find`, `listicles_list`, `listicles_get`, `listicles_pitch` |
 | Backlinks | `backlinks_profile`, `backlinks_gap`, `backlinks_list`, `backlinks_history`, `backlinks_bulk`, `backlinks_suggest`, `backlinks_buying_get`, `backlinks_buying_set`, `backlinks_placements`, `backlinks_quote`, `backlinks_allocate` |
 
@@ -71,7 +71,7 @@ All tools are defined in one registry, [`lib/tools.ts`](lib/tools.ts): name, des
 
 ## Skills
 
-In [`skills/`](skills), each a Markdown workflow that states its expected spend and stops to ask before going over it: `seo-setup`, `search-console`, `keyword-plan`, `free-tool-ideas`, `competitor-teardown`, `ai-visibility-audit`, `listicle-hunt`, `link-building`, `weekly-review`. The plugin in [`plugin/`](plugin) links to them.
+In [`skills/`](skills), each a Markdown workflow that states its expected spend and stops to ask before going over it: `seo-setup`, `search-console`, `keyword-plan`, `free-tool-ideas`, `competitor-teardown`, `ai-visibility-audit`, `brand-facts`, `listicle-hunt`, `link-building`, `weekly-review`. The plugin in [`plugin/`](plugin) links to them.
 
 ## How it works
 

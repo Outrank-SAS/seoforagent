@@ -9,6 +9,7 @@ import { buttonPrimary } from '@/lib/styles';
 import { CopyButton } from '../CopyButton';
 import { Spinner } from '../ui';
 import { useApiGet, useDashboard } from './context';
+import { FactCheckCards } from './FactCheckCards';
 import { Card, EmptyState, ErrorState, Notice, SkeletonRows, relativeTime, shortDate } from './widgets';
 
 const CHECK_PROMPT = 'Ask ChatGPT, Perplexity, Gemini and Claude my 3 main buying questions with ai_visibility_check, then run ai_visibility_diagnose and walk me through the plan.';
@@ -515,6 +516,7 @@ export const AiVisibilityTab = ({ projectId }: { projectId: string }) => {
         <Notice>{earlierDate ? `The diagnosis below explains an earlier check, from ${earlierDate}.` : 'The diagnosis below explains an earlier check.'}</Notice>
       ) : null}
       {diagnosis ? <DiagnosisCards diagnosis={diagnosis} /> : null}
+      <FactCheckCards projectId={projectId} data={data} onDone={state.reload} />
     </div>
   );
 };

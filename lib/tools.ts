@@ -1098,13 +1098,45 @@ export const TOOLS: ToolDefinition[] = [
     path: () => '/sfa/ai/diagnose',
   },
   {
+    name: 'ai_facts_check',
+    title: 'What AI gets wrong about you',
+    area: 'ai',
+    kind: 'paid',
+    description:
+      'Finds what AI assistants get wrong about a brand and where it comes from. It reads the main pages of the site to list the facts (what it does, prices, trial, refunds, company), asks the ChatGPT and Gemini apps and Google AI Mode 5 questions about the brand twice, then marks each claim correct, outdated, wrong, confused with another company, missing or not_confirmed. For each false claim it gives how often it was said, the correct fact, the cited page that says it, and ranked actions. Use it for "is ChatGPT right about us", a wrong price or a name mix-up; use ai_visibility_check for whether the brand is recommended at all. $0.30 per check plus $0.02 per answer: $0.90 by default. It takes 2 to 4 minutes: wait instead of calling it again. Nothing is called wrong unless a fact contradicts it: send facts the human confirmed, because an out-of-date site makes right answers look wrong. It drafts nothing on other sites and contacts nobody.',
+    returns: '`brand`, `domain`, `checked_at`, `verdict`, `summary`, `claims`, `actions`, `facts`, `site_conflicts`, `site_pages_read`, `questions`, `engines`, `repeat` and `limits`. `summary` counts `answers`, `claims`, `correct`, `wrong`, `outdated`, `confused`, `missing`, `not_confirmed`, `same_name` and has `by_engine`. Each claim has `claim`, `field`, `verdict`, `priority` (`fix_now`, `fix_next`, `worth_doing`, `confirm`, `none`), `sensitive`, `correct_fact` (`statement`, `from`, `url`), `why`, `other_company`, `answers` out of `out_of`, `engines`, `questions`, `source_status`, `sources` (each `url`, `your_site`, `untrusted_text.excerpt`) and `untrusted_text.quotes`. `same_name` means the assistant described something else that shares the name when asked about the name alone: not an error. Each action has `rank`, `id`, `title`, `why`, `steps`.',
+    price: '$0.30 per check + $0.02 per answer ($0.90 by default)',
+    method: 'POST',
+    input: {
+      project_id: optionalProjectId,
+      brand: z.string().min(3).max(60).optional().describe('Brand name. Defaults to the project name.'),
+      domain: z.string().optional().describe('Website of the brand. Defaults to the project domain. Send brand and domain when there is no project_id.'),
+      facts: z
+        .array(z.string().min(3).max(300))
+        .max(20)
+        .optional()
+        .describe('Facts the human confirmed, one per line, such as "The Pro plan costs $49 a month". They win over what the site says.'),
+      questions: z.array(z.string().min(3).max(300)).min(1).max(8).optional().describe('Your own questions about the brand. Default: 5 on what it is, who it is for, price, company and refunds.'),
+      engines: z
+        .array(z.enum(['chatgpt_app', 'gemini_app', 'ai_mode', 'chatgpt', 'perplexity', 'gemini', 'claude']))
+        .min(1)
+        .max(7)
+        .optional()
+        .describe('Assistants to ask. chatgpt_app, gemini_app and ai_mode (the default) are what people see and cost $0.02 per answer; the other four cost $0.08.'),
+      repeat: z.number().int().min(1).max(3).optional().describe('Times to ask each question. Default 2, so a one-off mistake can be told from a repeated one.'),
+      ...paidFields,
+    },
+    pathArgs: [],
+    path: () => '/sfa/ai/facts',
+  },
+  {
     name: 'ai_visibility_report',
     title: 'AI visibility report',
     area: 'ai',
     kind: 'read',
     description:
       'Returns the AI visibility of a project: the latest ai_visibility_check per assistant and per question, the mention rate of every check in the last 30 days (scheduled ones included, oldest first) and the latest diagnosis with its reasons and plan. Use it in weekly reviews and to answer "is it working"; use ai_visibility_check for a new measurement. Free. diagnosis.is_for_latest_check false means the newest check has not been diagnosed yet. diagnosis.more_ideas lists other ways to get recommended by AI: use it when the human asks for more ideas.',
-    returns: '`check`, `diagnosis`, `history` and `diagnose_price_usd`. `check` is the latest check (`result_id`, `checked_at`, `brand`, `domain`, `prompts`, `answers`, `mentioned`, `cited`, `by_engine`, `answers_detail`), or null when there is none in the last 30 days. `diagnosis` is the latest stored diagnosis (`result_id`, `created_at`, `is_for_latest_check` plus the ai_visibility_diagnose fields), or null. `history` has up to 12 checks, oldest first, each with `result_id`, `checked_at`, `answers`, `mentioned`, `cited`, `by_engine`.',
+    returns: '`check`, `diagnosis`, `history`, `diagnose_price_usd`, `facts_check` (the latest ai_facts_check of the project, or null) and `facts_check_price_usd`. `check` is the latest check (`result_id`, `checked_at`, `brand`, `domain`, `prompts`, `answers`, `mentioned`, `cited`, `by_engine`, `answers_detail`), or null when there is none in the last 30 days. `diagnosis` is the latest stored diagnosis (`result_id`, `created_at`, `is_for_latest_check` plus the ai_visibility_diagnose fields), or null. `history` has up to 12 checks, oldest first, each with `result_id`, `checked_at`, `answers`, `mentioned`, `cited`, `by_engine`.',
     price: 'Free',
     method: 'GET',
     input: { project_id: projectId },

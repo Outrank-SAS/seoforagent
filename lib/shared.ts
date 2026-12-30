@@ -4,7 +4,15 @@ export const SHAREABLE_TOOLS = ['ai_visibility_check', 'listicles_find', 'ai_vis
 export type SharedTool = (typeof SHAREABLE_TOOLS)[number];
 
 export const ENGINES = ['chatgpt', 'perplexity', 'gemini', 'claude'] as const;
-export const ENGINE_LABELS: Record<string, string> = { chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', claude: 'Claude' };
+export const ENGINE_LABELS: Record<string, string> = {
+  chatgpt: 'ChatGPT',
+  perplexity: 'Perplexity',
+  gemini: 'Gemini',
+  claude: 'Claude',
+  chatgpt_app: 'ChatGPT app',
+  gemini_app: 'Gemini app',
+  ai_mode: 'Google AI Mode',
+};
 
 export const engineLabel = (engine: string): string => ENGINE_LABELS[engine.toLowerCase()] ?? engine;
 
